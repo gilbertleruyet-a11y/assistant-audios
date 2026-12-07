@@ -3,7 +3,7 @@ from openai import OpenAI
 from supabase import create_client
 
 st.set_page_config(page_title="Assistant Audios", page_icon="🎙️", layout="centered")
-st.title("🎙️ Explorer vos audios")
+st.title("🎙️ Explorer les ranscriptions des audios et des vidéos d'Eric Tolone")
 
 # Connexion sécurisée via les Secrets de Streamlit
 openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
