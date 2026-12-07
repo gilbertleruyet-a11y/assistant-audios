@@ -9,7 +9,21 @@ st.title("🎙️ Explorer les transcriptions des audios et des vidéos d'Eric T
 openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 supabase = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
 
-question = st.chat_input("Posez votre question...")
+audio_value = st.audio_input("🎙️ Poser une question à voix haute")
+question_ecrite = st.text_input("✍️ Ou écrivez votre question :")
+
+question = ""
+if audio_value is not None:
+    with st.spinner("Transcription de votre voix..."):
+        transcription = openai_client.audio.transcriptions.create(
+            model="whisper-1",
+            file=audio_value,
+            language="fr"
+        )
+        question = transcription.text
+        st.info(f"🗣️ **Question comprise :** {question}")
+elif question_ecrite:
+    question = question_ecrite
 
 if question:
     with st.chat_message("user"):
