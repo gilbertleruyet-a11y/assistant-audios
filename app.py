@@ -26,7 +26,18 @@ question_ecrite = st.text_input(
     "✍️ Ou écrivez votre question :",
     key=f"texte_{rid}"
 )
-
+question = ""
+if audio_value is not None:
+    with st.spinner("Transcription de votre voix..."):
+        transcription = openai_client.audio.transcriptions.create(
+            model="whisper-1",
+            file=audio_value,
+            language="fr"
+        )
+        question = transcription.text
+        st.info(f"🗣️ **Question comprise :** {question}")
+elif question_ecrite:
+    question = question_ecrite
 if question:
     with st.chat_message("user"):
         st.write(question)
