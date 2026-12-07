@@ -26,7 +26,7 @@ if question:
             # 2. Chercher dans Supabase
             res = supabase.rpc("match_document_sections", {
                 "query_embedding": emb,
-                "match_threshold": 0.3,
+                "match_threshold": 0.45,
                 "match_count": 5
             }).execute()
 
