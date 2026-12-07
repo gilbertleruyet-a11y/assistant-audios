@@ -31,7 +31,7 @@ if question:
             }).execute()
 
             passages = res.data
-
+            passages = [p for p in res.data if p["similarity"] >= 0.45]
             if not passages:
                 st.warning("Aucun passage correspondant n'a été trouvé.")
             else:
