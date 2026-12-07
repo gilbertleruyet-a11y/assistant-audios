@@ -4,7 +4,13 @@ from supabase import create_client
 
 st.set_page_config(page_title="Assistant Audios", page_icon="🎙️", layout="centered")
 st.title("🎙️ Explorer les transcriptions des audios et des vidéos d'Eric Tolone")
-
+st.markdown("""
+    <style>
+    #MainMenu {visibility: hidden;}
+    header {visibility: hidden;}
+    footer {visibility: hidden;}
+    </style>
+""", unsafe_allow_html=True)
 # Connexion sécurisée via les Secrets de Streamlit
 openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 supabase = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
