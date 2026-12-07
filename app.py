@@ -51,11 +51,12 @@ if question:
             ).data[0].embedding
 
             # 2. Chercher dans Supabase
-            res = supabase.rpc("match_document_sections", {
-                "query_embedding": emb,
-                "match_threshold": 0.25,
-                "match_count": 15
-            }).execute()
+            res = supabase.rpc("match_document_sections_hybrid", {
+    "query_text": question,
+    "query_embedding": emb,
+    "match_threshold": 0.25,
+    "match_count": 15
+}).execute()
 
             passages = res.data
             passages = [p for p in res.data if p["similarity"] >= 0.25]
