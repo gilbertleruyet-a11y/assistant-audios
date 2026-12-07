@@ -1,0 +1,62 @@
+import streamlit as st
+from openai import OpenAI
+from supabase import create_client
+
+st.set_page_config(page_title="Assistant Audios", page_icon="🎙️", layout="centered")
+st.title("🎙️ Explorer vos audios")
+
+# Connexion sécurisée via les Secrets de Streamlit
+openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
+supabase = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
+
+question = st.chat_input("Posez votre question...")
+
+if question:
+    with st.chat_message("user"):
+        st.write(question)
+
+    with st.chat_message("assistant"):
+        with st.spinner("Recherche dans vos transcriptions..."):
+            # 1. Vectoriser la question
+            emb = openai_client.embeddings.create(
+                input=question,
+                model="text-embedding-3-small"
+            ).data[0].embedding
+
+            # 2. Chercher dans Supabase
+            res = supabase.rpc("match_document_sections", {
+                "query_embedding": emb,
+                "match_threshold": 0.3,
+                "match_count": 5
+            }).execute()
+
+            passages = res.data
+
+            if not passages:
+                st.warning("Aucun passage correspondant n'a été trouvé.")
+            else:
+                contexte = "\n\n".join(
+                    [f"[Source : {p['source_name']}]\n{p['content']}" for p in passages]
+                )
+
+                # 3. Générer la réponse
+                completion = openai_client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    messages=[
+                        {
+                            "role": "system",
+                            "content": "Réponds uniquement à partir des extraits fournis. Cite les sources si utile."
+                        },
+                        {
+                            "role": "user",
+                            "content": f"Extraits :\n{contexte}\n\nQuestion : {question}"
+                        }
+                    ]
+                )
+
+                st.write(completion.choices[0].message.content)
+
+                with st.expander("Voir les passages sources"):
+                    for p in passages:
+                        st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
+                        st.caption(p["content"])
