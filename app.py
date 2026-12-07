@@ -13,7 +13,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 if not st.session_state.get("authentifie"):
     with st.form("login_form"):
-        mot_de_passe = st.text_input("🔒 Mot de passe :", type="password")
+        mot_de_passe = st.text_input("🔑 Code d'accès :")
         valider = st.form_submit_button("Entrer")
     if valider:
         if mot_de_passe == st.secrets["APP_PASSWORD"]:
