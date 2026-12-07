@@ -53,12 +53,12 @@ if question:
             # 2. Chercher dans Supabase
             res = supabase.rpc("match_document_sections", {
                 "query_embedding": emb,
-                "match_threshold": 0.30,
+                "match_threshold": 0.25,
                 "match_count": 15
             }).execute()
 
             passages = res.data
-            passages = [p for p in res.data if p["similarity"] >= 0.30]
+            passages = [p for p in res.data if p["similarity"] >= 0.25]
             if not passages:
                 st.warning("Aucun passage correspondant n'a été trouvé.")
             else:
