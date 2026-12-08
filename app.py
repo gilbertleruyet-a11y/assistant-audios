@@ -103,8 +103,7 @@ if question:
                 reponse = completion.choices.message.content
              st.write(reponse)
 
-                with st.expander("Voir les passages sources"):
-                    reponse = completion.choices.message.content
+                reponse = completion.choices[0].message.content
                 st.write(reponse)
 
                 with st.expander("Voir les passages sources"):
@@ -112,7 +111,6 @@ if question:
                         st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
                         st.caption(p["content"])
 
-                # <-- COLLEZ LE BLOC CI-DESSOUS ICI (aligné exactement sous "with st.expander")
                 col1, col2 = st.columns(2)
 
                 with col1:
@@ -137,6 +135,3 @@ if question:
                         file_name="reponse.txt",
                         mime="text/plain"
                     )
-                    for p in passages:
-                        st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
-                        st.caption(p["content"])
