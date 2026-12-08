@@ -1,3 +1,4 @@
+import streamlit.components.v1 as components
 import streamlit as st
 from openai import OpenAI
 from supabase import create_client
@@ -99,9 +100,43 @@ if question:
                     ]
                 )
 
-                st.write(completion.choices[0].message.content)
+                reponse = completion.choices.message.content
+             st.write(reponse)
 
                 with st.expander("Voir les passages sources"):
+                    reponse = completion.choices.message.content
+                st.write(reponse)
+
+                with st.expander("Voir les passages sources"):
+                    for p in passages:
+                        st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
+                        st.caption(p["content"])
+
+                # <-- COLLEZ LE BLOC CI-DESSOUS ICI (aligné exactement sous "with st.expander")
+                col1, col2 = st.columns(2)
+
+                with col1:
+                    components.html(
+                        """
+                        <button onclick="window.parent.print()" style="
+                            padding: 8px 16px;
+                            border-radius: 6px;
+                            border: 1px solid #d0d7de;
+                            background-color: #ffffff;
+                            cursor: pointer;
+                            font-size: 14px;
+                        ">🖨️ Imprimer la page</button>
+                        """,
+                        height=45,
+                    )
+
+                with col2:
+                    st.download_button(
+                        label="📄 Télécharger la réponse (.txt)",
+                        data=reponse,
+                        file_name="reponse.txt",
+                        mime="text/plain"
+                    )
                     for p in passages:
                         st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
                         st.caption(p["content"])
