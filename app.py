@@ -100,9 +100,6 @@ if question:
                     ]
                 )
 
-                reponse = completion.choices.message.content
-             st.write(reponse)
-
                 reponse = completion.choices[0].message.content
                 st.write(reponse)
 
