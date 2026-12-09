@@ -69,22 +69,28 @@ if question:
                 model="text-embedding-3-small"
             ).data[0].embedding
 
-            # 2. Chercher dans Supabase
+           # 2. Chercher dans Supabase
             res = supabase.rpc("match_document_sections_hybrid", {
-    "query_text": question,
-    "query_embedding": emb,
-    "match_threshold": 0.35,
-    "match_count": 20
-}).execute()
+                "query_text": question,
+                "query_embedding": emb,
+                "match_threshold": 0.35,
+                "match_count": 30
+            }).execute()
 
-            passages = res.data
-                       passages = [
+            passages = [
                 p for p in (res.data or [])
                 if not (
                     len(re.findall(r'\b\d{1,3}\s*[\.\)\-:]', p["content"])) >= 4
                     and p["content"].count("?") >= 4
                 )
             ]
+
+            if not passages:
+                st.warning("Aucun passage pertinent trouvé.")
+            else:
+                contexte = "\n\n---\n\n".join(
+                    f"[{p['source_name']}] {p['content']}" for p in passages
+                )
 
                 # 3. Générer la réponse
                 completion = openai_client.chat.completions.create(
