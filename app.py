@@ -57,110 +57,110 @@ if audio_value is not None:
         st.info(f"🗣️ **Question comprise :** {question}")
 elif question_ecrite:
     question = question_ecrite
-if question:
+if question and question != st.session_state.get("derniere_question"):
+    with st.spinner("Recherche dans vos transcriptions..."):
+        # 1. Vectoriser la question
+        emb = openai_client.embeddings.create(
+            input=question,
+            model="text-embedding-3-small"
+        ).data[0].embedding
+
+        # 2. Chercher dans Supabase
+        res = supabase.rpc("match_document_sections_hybrid", {
+            "query_text": question,
+            "query_embedding": emb,
+            "match_threshold": 0.35,
+            "match_count": 30
+        }).execute()
+
+        passages = [
+            p for p in (res.data or [])
+            if not (
+                len(re.findall(r'\b\d{1,3}\s*[\.\)\-:]', p["content"])) >= 4
+                and p["content"].count("?") >= 4
+            )
+        ]
+
+        if not passages:
+            st.warning("Aucun passage pertinent trouvé.")
+        else:
+            contexte = "\n\n---\n\n".join(
+                f"[{p['source_name']}] {p['content']}" for p in passages
+            )
+
+            # 3. Générer la réponse
+            completion = openai_client.chat.completions.create(
+                model="gpt-4o-mini",
+                temperature=0,
+                messages=[
+                    {
+                        "role": "system",
+                        "content": "Réponds uniquement à partir des extraits fournis. Ignore les extraits qui ne sont que des tables des matières ou des listes de questions sans réponse. Cite les sources utiles."
+                    },
+                    {
+                        "role": "user",
+                        "content": f"Extraits :\n{contexte}\n\nQuestion : {question}"
+                    }
+                ]
+            )
+
+            st.session_state["derniere_question"] = question
+            st.session_state["derniere_reponse"] = completion.choices[0].message.content
+            st.session_state["derniers_passages"] = passages
+            st.session_state["avis_envoye"] = False
+
+if "derniere_reponse" in st.session_state:
     with st.chat_message("user"):
-        st.write(question)
+        st.write(st.session_state["derniere_question"])
 
     with st.chat_message("assistant"):
-        with st.spinner("Recherche dans vos transcriptions..."):
-            # 1. Vectoriser la question
-            emb = openai_client.embeddings.create(
-                input=question,
-                model="text-embedding-3-small"
-            ).data[0].embedding
+        st.write(st.session_state["derniere_reponse"])
 
-           # 2. Chercher dans Supabase
-            res = supabase.rpc("match_document_sections_hybrid", {
-                "query_text": question,
-                "query_embedding": emb,
-                "match_threshold": 0.35,
-                "match_count": 30
-            }).execute()
+        with st.expander("Voir les passages sources"):
+            for p in st.session_state.get("derniers_passages", []):
+                st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
+                st.caption(p["content"])
 
-            passages = [
-                p for p in (res.data or [])
-                if not (
-                    len(re.findall(r'\b\d{1,3}\s*[\.\)\-:]', p["content"])) >= 4
-                    and p["content"].count("?") >= 4
+        col1, col2 = st.columns(2)
+        with col1:
+            components.html(
+                """
+                <button onclick="window.parent.print()" style="
+                    padding: 8px 16px;
+                    border-radius: 6px;
+                    border: 1px solid #d0d7de;
+                    background-color: #ffffff;
+                    cursor: pointer;
+                    font-size: 14px;
+                ">🖨️ Imprimer la page</button>
+                """,
+                height=45,
+            )
+        with col2:
+            st.download_button(
+                label="📄 Télécharger la réponse (.txt)",
+                data=st.session_state["derniere_reponse"],
+                file_name="reponse.txt",
+                mime="text/plain"
+            )
+
+        st.divider()
+        if not st.session_state.get("avis_envoye"):
+            with st.form("form_avis"):
+                note = st.radio(
+                    "Cette réponse vous a-t-elle été utile ?",
+                    options=[1, 2, 3, 4, 5],
+                    format_func=lambda x: "⭐" * x,
+                    horizontal=True,
+                    index=4
                 )
-            ]
-
-            if not passages:
-                st.warning("Aucun passage pertinent trouvé.")
-            else:
-                contexte = "\n\n---\n\n".join(
-                    f"[{p['source_name']}] {p['content']}" for p in passages
-                )
-
-                # 3. Générer la réponse
-                completion = openai_client.chat.completions.create(
-                    model="gpt-4o-mini",
-                    temperature=0,
-                    messages=[
-                        {
-                            "role": "system",
-                            "content": "Réponds uniquement à partir des extraits fournis. Ignore les extraits qui ne sont que des tables des matières ou des listes de questions sans réponse. Cite les sources utiles."
-                        },
-                        {
-                            "role": "user",
-                            "content": f"Extraits :\n{contexte}\n\nQuestion : {question}"
-                        }
-                    ]
-                )
-
-                reponse = completion.choices[0].message.content
-                st.session_state["derniere_question"] = question
-                st.session_state["derniere_reponse"] = reponse
-                st.session_state["avis_envoye"] = False
-
-                with st.expander("Voir les passages sources"):
-                    for p in passages:
-                        st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
-                        st.caption(p["content"])
-
-                col1, col2 = st.columns(2)
-
-                with col1:
-                    components.html(
-                        """
-                        <button onclick="window.parent.print()" style="
-                            padding: 8px 16px;
-                            border-radius: 6px;
-                            border: 1px solid #d0d7de;
-                            background-color: #ffffff;
-                            cursor: pointer;
-                            font-size: 14px;
-                        ">🖨️ Imprimer la page</button>
-                        """,
-                        height=45,
-                    )
-
-                with col2:
-                    st.download_button(
-                        label="📄 Télécharger la réponse (.txt)",
-                        data=reponse,
-                        file_name="reponse.txt",
-                        mime="text/plain"
-                    )
-if "derniere_reponse" in st.session_state:
-    st.write(st.session_state["derniere_reponse"])
-
-    st.divider()
-    if not st.session_state.get("avis_envoye"):
-        note = st.radio(
-            "Cette réponse vous a-t-elle été utile ?",
-            options=[1, 2, 3, 4, 5],
-            format_func=lambda x: "⭐" * x,
-            horizontal=True,
-            index=4
-        )
-        if question and question != st.session_state.get("derniere_question"):
-            supabase.table("feedback").insert({
-                "question": st.session_state["derniere_question"],
-                "reponse": st.session_state["derniere_reponse"],
-                "note": note
-            }).execute()
-            st.session_state["avis_envoye"] = True
-            st.rerun()
-    else:
-        st.success("Merci pour votre avis !")
+                if st.form_submit_button("Envoyer mon avis"):
+                    supabase.table("feedback").insert({
+                        "question": st.session_state["derniere_question"],
+                        "reponse": st.session_state["derniere_reponse"],
+                        "note": note
+                    }).execute()
+                    st.session_state["avis_envoye"] = True
+                    st.rerun()
+        else:
+            st.success("Merci pour votre avis !")
