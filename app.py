@@ -1,3 +1,4 @@
+import re
 import streamlit.components.v1 as components
 import streamlit as st
 from openai import OpenAI
@@ -77,13 +78,13 @@ if question:
 }).execute()
 
             passages = res.data
-            passages = [p for p in res.data if p["similarity"] >= 0.35]
-            if not passages:
-                st.warning("Aucun passage correspondant n'a été trouvé.")
-            else:
-                contexte = "\n\n".join(
-                    [f"[Source : {p['source_name']}]\n{p['content']}" for p in passages]
+           passages = [
+                p for p in (res.data or [])
+                if not (
+                    len(re.findall(r'\b\d{1,3}\s*[\.\)\-:]', p["content"])) >= 4
+                    and p["content"].count("?") >= 4
                 )
+            ]
 
                 # 3. Générer la réponse
                 completion = openai_client.chat.completions.create(
