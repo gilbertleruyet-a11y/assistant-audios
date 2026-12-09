@@ -95,6 +95,10 @@ if question:
                 # 3. Générer la réponse
                 completion = openai_client.chat.completions.create(
                     model="gpt-4o-mini",
+                    completion = openai_client.chat.completions.create(
+                    model="gpt-4o-mini",
+                    temperature=0,
+                    messages=[
                     messages=[
                         {
                             "role": "system",
