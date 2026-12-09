@@ -72,12 +72,12 @@ if question:
             res = supabase.rpc("match_document_sections_hybrid", {
     "query_text": question,
     "query_embedding": emb,
-    "match_threshold": 0.25,
-    "match_count": 15
+    "match_threshold": 0.35,
+    "match_count": 10
 }).execute()
 
             passages = res.data
-            passages = [p for p in res.data if p["similarity"] >= 0.25]
+            passages = [p for p in res.data if p["similarity"] >= 0.35]
             if not passages:
                 st.warning("Aucun passage correspondant n'a été trouvé.")
             else:
