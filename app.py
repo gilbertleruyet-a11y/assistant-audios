@@ -108,7 +108,7 @@ if question:
                     ]
                 )
 
-               reponse = completion.choices[0].message.content
+                reponse = completion.choices[0].message.content
                 st.session_state["derniere_question"] = question
                 st.session_state["derniere_reponse"] = reponse
                 st.session_state["avis_envoye"] = False
