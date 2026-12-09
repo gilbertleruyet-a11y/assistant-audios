@@ -154,7 +154,7 @@ if "derniere_reponse" in st.session_state:
             horizontal=True,
             index=4
         )
-        if st.button("Envoyer mon avis"):
+        if question and question != st.session_state.get("derniere_question"):
             supabase.table("feedback").insert({
                 "question": st.session_state["derniere_question"],
                 "reponse": st.session_state["derniere_reponse"],
