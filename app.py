@@ -73,7 +73,7 @@ if question:
     "query_text": question,
     "query_embedding": emb,
     "match_threshold": 0.35,
-    "match_count": 10
+    "match_count": 20
 }).execute()
 
             passages = res.data
@@ -91,7 +91,7 @@ if question:
                     messages=[
                         {
                             "role": "system",
-                            "content": "Réponds uniquement à partir des extraits fournis. Cite les sources si utile."
+                            "content": "Réponds uniquement à partir des extraits fournis. Ignore les extraits qui ne sont que des tables des matières ou des listes de questions sans réponse. Cite les sources utiles."
                         },
                         {
                             "role": "user",
