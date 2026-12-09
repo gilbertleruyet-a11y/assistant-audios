@@ -78,7 +78,7 @@ if question:
 }).execute()
 
             passages = res.data
-           passages = [
+                       passages = [
                 p for p in (res.data or [])
                 if not (
                     len(re.findall(r'\b\d{1,3}\s*[\.\)\-:]', p["content"])) >= 4
