@@ -143,16 +143,16 @@ if question:
                         mime="text/plain"
                     )
                     if "derniere_reponse" in st.session_state:
-    st.write(st.session_state["derniere_reponse"])
+                        st.write(st.session_state["derniere_reponse"])
 
-    st.divider()
-    if not st.session_state.get("avis_envoye"):
-        note = st.radio(
-            "Cette réponse vous a-t-elle été utile ?",
-            options=[1, 2, 3, 4, 5],
-            format_func=lambda x: "⭐" * x,
-            horizontal=True,
-            index=4
+                        st.divider()
+                        if not st.session_state.get("avis_envoye"):
+                            note = st.radio(
+                                "Cette réponse vous a-t-elle été utile ?",
+                                options=[1, 2, 3, 4, 5],
+                                format_func=lambda x: "⭐" * x,
+                                horizontal=True,
+                                index=4
         )
         if st.button("Envoyer mon avis"):
             supabase.table("feedback").insert({
