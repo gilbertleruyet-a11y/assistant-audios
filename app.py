@@ -142,7 +142,7 @@ if question:
                         file_name="reponse.txt",
                         mime="text/plain"
                     )
-                   if "derniere_reponse" in st.session_state:
+if "derniere_reponse" in st.session_state:
     st.write(st.session_state["derniere_reponse"])
 
     st.divider()
