@@ -108,8 +108,10 @@ if question:
                     ]
                 )
 
-                reponse = completion.choices[0].message.content
-                st.write(reponse)
+               reponse = completion.choices[0].message.content
+                st.session_state["derniere_question"] = question
+                st.session_state["derniere_reponse"] = reponse
+                st.session_state["avis_envoye"] = False
 
                 with st.expander("Voir les passages sources"):
                     for p in passages:
@@ -140,3 +142,25 @@ if question:
                         file_name="reponse.txt",
                         mime="text/plain"
                     )
+                    if "derniere_reponse" in st.session_state:
+    st.write(st.session_state["derniere_reponse"])
+
+    st.divider()
+    if not st.session_state.get("avis_envoye"):
+        note = st.radio(
+            "Cette réponse vous a-t-elle été utile ?",
+            options=[1, 2, 3, 4, 5],
+            format_func=lambda x: "⭐" * x,
+            horizontal=True,
+            index=4
+        )
+        if st.button("Envoyer mon avis"):
+            supabase.table("feedback").insert({
+                "question": st.session_state["derniere_question"],
+                "reponse": st.session_state["derniere_reponse"],
+                "note": note
+            }).execute()
+            st.session_state["avis_envoye"] = True
+            st.rerun()
+    else:
+        st.success("Merci pour votre avis !")
