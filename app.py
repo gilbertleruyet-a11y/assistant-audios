@@ -114,7 +114,8 @@ if question and question != st.session_state.get("derniere_question"):
                 texte_oral = re.sub(r'\\[[^\\]]+\]', '', texte_oral)
                 texte_oral = re.sub(r'\\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source)[^)]*\\)', '', texte_oral, flags=re.IGNORECASE)
                 texte_oral = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte_oral)
-                texte_oral = re.sub(r'[^\n,.!?]*\.(?:pdf|odt|docx?|txt)', '', texte_oral, flags=re.IGNORECASE)
+                for src in sorted({p['source_name'] for p in passages}, key=len, reverse=True):
+                    texte_oral = texte_oral.replace(src, '')
                 texte_oral = re.sub(r'\s+', ' ', texte_oral).strip()
                 audio_rep = openai_client.audio.speech.create(
                     model="tts-1",
@@ -124,7 +125,6 @@ if question and question != st.session_state.get("derniere_question"):
                 st.session_state["dernier_audio"] = audio_rep.content
             else:
                 st.session_state["dernier_audio"] = None
-
 if "derniere_reponse" in st.session_state:
     with st.chat_message("user"):
         st.write(st.session_state["derniere_question"])
