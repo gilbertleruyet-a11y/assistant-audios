@@ -5,7 +5,7 @@ from openai import OpenAI
 from supabase import create_client
 def nettoyer_pour_oral(texte, liste_passages):
     texte = re.sub(r'\[[^\]]+\]', '', texte)
-    texte = re.sub(r'\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source|tome)[^)]*\\)', '', texte, flags=re.IGNORECASE)
+    texte = re.sub(r'\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source|tome)[^)]*\)', '', texte, flags=re.IGNORECASE)
     texte = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte)
     for src in sorted({p['source_name'] for p in liste_passages}, key=len, reverse=True):
         texte = texte.replace(src, '')
