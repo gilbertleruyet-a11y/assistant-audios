@@ -124,9 +124,9 @@ if "derniere_reponse" in st.session_state:
         st.write(st.session_state["derniere_question"])
 
     with st.chat_message("assistant"):
-         if st.session_state.get("dernier_audio"):
+        if st.session_state.get("dernier_audio"):
             st.audio(st.session_state["dernier_audio"], format="audio/mp3", autoplay=True)
-         st.write(st.session_state["derniere_reponse"])
+        st.write(st.session_state["derniere_reponse"])
 
         with st.expander("Voir les passages sources"):
             for p in st.session_state.get("derniers_passages", []):
