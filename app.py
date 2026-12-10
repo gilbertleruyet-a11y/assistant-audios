@@ -36,7 +36,7 @@ if st.button("🔄 Nouvelle question"):
     st.rerun()
 
 rid = st.session_state.get("reset_id", 0)
-
+mode_oral = False
 audio_value = st.audio_input(
     "🎙️ Poser une question à voix haute",
     key=f"audio_{rid}"
@@ -54,6 +54,7 @@ if audio_value is not None:
             language="fr"
         )
         question = transcription.text
+        mode_oral = True
         st.info(f"🗣️ **Question comprise :** {question}")
 elif question_ecrite:
     question = question_ecrite
@@ -108,12 +109,23 @@ if question and question != st.session_state.get("derniere_question"):
             st.session_state["derniere_reponse"] = completion.choices[0].message.content
             st.session_state["derniers_passages"] = passages
             st.session_state["avis_envoye"] = False
+            if mode_oral:
+                audio_rep = openai_client.audio.speech.create(
+                    model="tts-1",
+                    voice="nova",
+                    input=st.session_state["derniere_reponse"][:4096]
+                )
+                st.session_state["dernier_audio"] = audio_rep.content
+            else:
+                st.session_state["dernier_audio"] = None
 
 if "derniere_reponse" in st.session_state:
     with st.chat_message("user"):
         st.write(st.session_state["derniere_question"])
 
     with st.chat_message("assistant"):
+         if st.session_state.get("dernier_audio"):
+            st.audio(st.session_state["dernier_audio"], format="audio/mp3", autoplay=True)
         st.write(st.session_state["derniere_reponse"])
 
         with st.expander("Voir les passages sources"):
