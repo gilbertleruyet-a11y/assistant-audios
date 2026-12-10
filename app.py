@@ -3,6 +3,17 @@ import streamlit.components.v1 as components
 import streamlit as st
 from openai import OpenAI
 from supabase import create_client
+def nettoyer_pour_oral(texte, liste_passages):
+    texte = re.sub(r'\[[^\]]+\]', '', texte)
+    texte = re.sub(r'\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source|tome)[^)]*\\)', '', texte, flags=re.IGNORECASE)
+    texte = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte)
+    for src in sorted({p['source_name'] for p in liste_passages}, key=len, reverse=True):
+        texte = texte.replace(src, '')
+        nom_sans_ext = re.sub(r'\.(?:pdf|odt|docx?|txt)$', '', src, flags=re.IGNORECASE)
+        if len(nom_sans_ext) > 4:
+            texte = texte.replace(nom_sans_ext, '')
+    texte = re.sub(r'\s+([.,;:!?])', r'\1', texte)
+    return re.sub(r'\s+', ' ', texte).strip()
 
 st.set_page_config(page_title="Assistant Audios", page_icon="🎙️", layout="centered")
 st.title("🎙️ Explorer les transcriptions des audios et des vidéos d'Eric Tolone")
