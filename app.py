@@ -137,12 +137,6 @@ if "derniere_reponse" in st.session_state:
     with st.chat_message("assistant"):
         if st.session_state.get("dernier_audio"):
             st.audio(st.session_state["dernier_audio"], format="audio/mp3", autoplay=True)
-        st.write(st.session_state["derniere_reponse"])
-
-        with st.expander("Voir les passages sources"):
-            for p in st.session_state.get("derniers_passages", []):
-                st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
-                st.caption(p["content"])
 
         if st.session_state.get("mode_oral") and not st.session_state.get("eclaircissement_utilise"):
             st.info("💡 Besoin d'un éclaircissement sur cette réponse ? (1 seul possible)")
@@ -216,11 +210,18 @@ if "derniere_reponse" in st.session_state:
                     st.rerun()
 
         if st.session_state.get("reponse_eclaircissement"):
-            st.divider()
             st.markdown(f"🗣️ **Éclaircissement demandé :** {st.session_state['question_eclaircissement']}")
             if st.session_state.get("audio_eclaircissement"):
                 st.audio(st.session_state["audio_eclaircissement"], format="audio/mp3", autoplay=True)
             st.write(st.session_state["reponse_eclaircissement"])
+            st.divider()
+
+        st.write(st.session_state["derniere_reponse"])
+
+        with st.expander("Voir les passages sources"):
+            for p in st.session_state.get("derniers_passages", []):
+                st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
+                st.caption(p["content"])
 
         st.divider()
         if not st.session_state.get("avis_envoye"):
