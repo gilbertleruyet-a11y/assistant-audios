@@ -144,29 +144,7 @@ if "derniere_reponse" in st.session_state:
                 st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
                 st.caption(p["content"])
 
-        col1, col2 = st.columns(2)
-        with col1:
-            components.html(
-                """
-                <button onclick="window.parent.print()" style="
-                    padding: 8px 16px;
-                    border-radius: 6px;
-                    border: 1px solid #d0d7de;
-                    background-color: #ffffff;
-                    cursor: pointer;
-                    font-size: 14px;
-                ">🖨️ Imprimer la page</button>
-                """,
-                height=45,
-            )
-        with col2:
-            st.download_button(
-                label="📄 Télécharger la réponse (.txt)",
-                data=st.session_state["derniere_reponse"],
-                file_name="reponse.txt",
-                mime="text/plain"
-            )
-if st.session_state.get("mode_oral") and not st.session_state.get("eclaircissement_utilise"):
+        if st.session_state.get("mode_oral") and not st.session_state.get("eclaircissement_utilise"):
             st.info("💡 Besoin d'un éclaircissement sur cette réponse ? (1 seul possible)")
             audio_ecl = st.audio_input(
                 "Posez votre demande d'éclaircissement à l'oral",
@@ -174,13 +152,11 @@ if st.session_state.get("mode_oral") and not st.session_state.get("eclaircisseme
             )
             if audio_ecl is not None:
                 with st.spinner("Recherche de l'éclaircissement..."):
-                    # 1. Transcrire la demande
                     q_ecl = openai_client.audio.transcriptions.create(
                         model="whisper-1",
                         file=audio_ecl
                     ).text
 
-                    # 2. Chercher dans Supabase
                     emb_ecl = openai_client.embeddings.create(
                         input=q_ecl,
                         model="text-embedding-3-small"
@@ -204,7 +180,6 @@ if st.session_state.get("mode_oral") and not st.session_state.get("eclaircisseme
                         f"[{p['source_name']}] {p['content']}" for p in passages_ecl
                     )
 
-                    # 3. Générer l'éclaircissement contextualisé
                     comp_ecl = openai_client.chat.completions.create(
                         model="gpt-4o-mini",
                         temperature=0,
@@ -221,7 +196,6 @@ if st.session_state.get("mode_oral") and not st.session_state.get("eclaircisseme
                     )
                     rep_ecl = comp_ecl.choices[0].message.content
 
-                    # 4. Nettoyer les sources pour la voix (nova)
                     texte_oral_ecl = re.sub(r'\\[[^\\]]+\]', '', rep_ecl)
                     texte_oral_ecl = re.sub(r'\\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source)[^)]*\\)', '', texte_oral_ecl, flags=re.IGNORECASE)
                     texte_oral_ecl = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte_oral_ecl)
@@ -247,6 +221,7 @@ if st.session_state.get("mode_oral") and not st.session_state.get("eclaircisseme
             if st.session_state.get("audio_eclaircissement"):
                 st.audio(st.session_state["audio_eclaircissement"], format="audio/mp3", autoplay=True)
             st.write(st.session_state["reponse_eclaircissement"])
+
         st.divider()
         if not st.session_state.get("avis_envoye"):
             with st.form("form_avis"):
