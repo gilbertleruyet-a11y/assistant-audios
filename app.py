@@ -109,6 +109,11 @@ if question and question != st.session_state.get("derniere_question"):
             st.session_state["derniere_reponse"] = completion.choices[0].message.content
             st.session_state["derniers_passages"] = passages
             st.session_state["avis_envoye"] = False
+            st.session_state["mode_oral"] = mode_oral
+            st.session_state["eclaircissement_utilise"] = False
+            st.session_state["question_eclaircissement"] = None
+            st.session_state["reponse_eclaircissement"] = None
+            st.session_state["audio_eclaircissement"] = None
             if mode_oral:
                 texte_oral = st.session_state["derniere_reponse"]
                 texte_oral = re.sub(r'\\[[^\\]]+\]', '', texte_oral)
@@ -161,7 +166,87 @@ if "derniere_reponse" in st.session_state:
                 file_name="reponse.txt",
                 mime="text/plain"
             )
+if st.session_state.get("mode_oral") and not st.session_state.get("eclaircissement_utilise"):
+            st.info("💡 Besoin d'un éclaircissement sur cette réponse ? (1 seul possible)")
+            audio_ecl = st.audio_input(
+                "Posez votre demande d'éclaircissement à l'oral",
+                key=f"ecl_{hash(st.session_state['derniere_question'])}"
+            )
+            if audio_ecl is not None:
+                with st.spinner("Recherche de l'éclaircissement..."):
+                    # 1. Transcrire la demande
+                    q_ecl = openai_client.audio.transcriptions.create(
+                        model="whisper-1",
+                        file=audio_ecl
+                    ).text
 
+                    # 2. Chercher dans Supabase
+                    emb_ecl = openai_client.embeddings.create(
+                        input=q_ecl,
+                        model="text-embedding-3-small"
+                    ).data[0].embedding
+
+                    res_ecl = supabase.rpc("match_document_sections_hybrid", {
+                        "query_text": q_ecl,
+                        "query_embedding": emb_ecl,
+                        "match_threshold": 0.35,
+                        "match_count": 30
+                    }).execute()
+
+                    passages_ecl = [
+                        p for p in (res_ecl.data or [])
+                        if not (
+                            len(re.findall(r'\b\d{1,3}\s*[\.\)\-:]', p["content"])) >= 4
+                            and p["content"].count("?") >= 4
+                        )
+                    ]
+                    contexte_ecl = "\n\n---\n\n".join(
+                        f"[{p['source_name']}] {p['content']}" for p in passages_ecl
+                    )
+
+                    # 3. Générer l'éclaircissement contextualisé
+                    comp_ecl = openai_client.chat.completions.create(
+                        model="gpt-4o-mini",
+                        temperature=0,
+                        messages=[
+                            {
+                                "role": "system",
+                                "content": "Réponds uniquement à partir des extraits fournis pour clarifier la réponse précédente. Ignore les tables des matières ou listes de questions sans réponse. Cite les sources utiles."
+                            },
+                            {
+                                "role": "user",
+                                "content": f"Question initiale : {st.session_state['derniere_question']}\n\nRéponse initiale : {st.session_state['derniere_reponse']}\n\nExtraits :\n{contexte_ecl}\n\nDemande d'éclaircissement : {q_ecl}"
+                            }
+                        ]
+                    )
+                    rep_ecl = comp_ecl.choices[0].message.content
+
+                    # 4. Nettoyer les sources pour la voix (nova)
+                    texte_oral_ecl = re.sub(r'\\[[^\\]]+\]', '', rep_ecl)
+                    texte_oral_ecl = re.sub(r'\\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source)[^)]*\\)', '', texte_oral_ecl, flags=re.IGNORECASE)
+                    texte_oral_ecl = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte_oral_ecl)
+                    for src in sorted({p['source_name'] for p in passages_ecl}, key=len, reverse=True):
+                        texte_oral_ecl = texte_oral_ecl.replace(src, '')
+                    texte_oral_ecl = re.sub(r'\s+', ' ', texte_oral_ecl).strip()
+
+                    audio_rep_ecl = openai_client.audio.speech.create(
+                        model="tts-1",
+                        voice="nova",
+                        input=texte_oral_ecl[:4096]
+                    )
+
+                    st.session_state["question_eclaircissement"] = q_ecl
+                    st.session_state["reponse_eclaircissement"] = rep_ecl
+                    st.session_state["audio_eclaircissement"] = audio_rep_ecl.content
+                    st.session_state["eclaircissement_utilise"] = True
+                    st.rerun()
+
+        if st.session_state.get("reponse_eclaircissement"):
+            st.divider()
+            st.markdown(f"🗣️ **Éclaircissement demandé :** {st.session_state['question_eclaircissement']}")
+            if st.session_state.get("audio_eclaircissement"):
+                st.audio(st.session_state["audio_eclaircissement"], format="audio/mp3", autoplay=True)
+            st.write(st.session_state["reponse_eclaircissement"])
         st.divider()
         if not st.session_state.get("avis_envoye"):
             with st.form("form_avis"):
