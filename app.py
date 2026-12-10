@@ -132,13 +132,7 @@ if question and question != st.session_state.get("derniere_question"):
             st.session_state["reponse_eclaircissement"] = None
             st.session_state["audio_eclaircissement"] = None
             if mode_oral:
-                texte_oral = st.session_state["derniere_reponse"]
-                texte_oral = re.sub(r'\\[[^\\]]+\]', '', texte_oral)
-                texte_oral = re.sub(r'\\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source)[^)]*\\)', '', texte_oral, flags=re.IGNORECASE)
-                texte_oral = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte_oral)
-                for src in sorted({p['source_name'] for p in passages}, key=len, reverse=True):
-                    texte_oral = texte_oral.replace(src, '')
-                texte_oral = re.sub(r'\s+', ' ', texte_oral).strip()
+                texte_oral = nettoyer_pour_oral(st.session_state["derniere_reponse"], passages)
                 audio_rep = openai_client.audio.speech.create(
                     model="tts-1",
                     voice="nova",
