@@ -111,8 +111,8 @@ if question and question != st.session_state.get("derniere_question"):
             st.session_state["avis_envoye"] = False
             if mode_oral:
                 texte_oral = st.session_state["derniere_reponse"]
-                texte_oral = re.sub(r'\\[[^\\]]+\]', '', texte_oral)
-                texte_oral = re.sub(r'\\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source)[^)]*\\)', '', texte_oral, flags=re.IGNORECASE)
+                texte_oral = re.sub(r'\[[^\]]+\]', '', texte_oral)
+                texte_oral = re.sub(r'\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source)[^)]*\\)', '', texte_oral, flags=re.IGNORECASE)
                 texte_oral = re.sub(r'(?im)^\s*[\*\-]*\s*sources?\s*:.*$', '', texte_oral)
                 texte_oral = re.sub(r'\s+', ' ', texte_oral).strip()
                 audio_rep = openai_client.audio.speech.create(
