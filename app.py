@@ -109,6 +109,12 @@ if question and question != st.session_state.get("derniere_question"):
             st.session_state["derniere_reponse"] = completion.choices[0].message.content
             st.session_state["derniers_passages"] = passages
             st.session_state["avis_envoye"] = False
+            res_fb = supabase.table("feedback").insert({
+                "question": question,
+                "reponse": st.session_state["derniere_reponse"],
+                "note": None
+            }).execute()
+            st.session_state["feedback_id"] = res_fb.data[0]["id"] if res_fb.data else None
             st.session_state["mode_oral"] = mode_oral
             st.session_state["eclaircissement_utilise"] = False
             st.session_state["question_eclaircissement"] = None
@@ -207,6 +213,7 @@ if "derniere_reponse" in st.session_state:
                     st.session_state["reponse_eclaircissement"] = rep_ecl
                     st.session_state["audio_eclaircissement"] = audio_rep_ecl.content
                     st.session_state["eclaircissement_utilise"] = True
+                    supabase.table("feedback").insert({"question": q_ecl, "reponse": rep_ecl, "note": None}).execute()
                     st.rerun()
 
         if st.session_state.get("reponse_eclaircissement"):
@@ -234,11 +241,14 @@ if "derniere_reponse" in st.session_state:
                     index=4
                 )
                 if st.form_submit_button("Envoyer mon avis"):
-                    supabase.table("feedback").insert({
-                        "question": st.session_state["derniere_question"],
-                        "reponse": st.session_state["derniere_reponse"],
-                        "note": note
-                    }).execute()
+                    if st.session_state.get("feedback_id"):
+                        supabase.table("feedback").update({"note": note}).eq("id", st.session_state["feedback_id"]).execute()
+                    else:
+                        supabase.table("feedback").insert({
+                            "question": st.session_state["derniere_question"],
+                            "reponse": st.session_state["derniere_reponse"],
+                            "note": note
+                        }).execute()
                     st.session_state["avis_envoye"] = True
                     st.rerun()
         else:
