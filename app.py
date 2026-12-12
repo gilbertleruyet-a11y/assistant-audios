@@ -196,23 +196,28 @@ if "derniere_reponse" in st.session_state:
                         model="gpt-4o-mini",
                         temperature=0,
                         messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "Réponds uniquement à partir des extraits fournis et de la réponse précédente. "
-                            "Si un auteur, un texte ou un concept précis mentionné dans la demande d'éclaircissement "
-                            "n'apparaît pas dans les extraits, dis-le clairement dès la première phrase "
-                            "(ex. : 'Les sources disponibles ne mentionnent pas [X].') avant d'indiquer, "
-                            "si utile, ce que disent les sources sur le thème général. "
-                            "N'utilise jamais tes connaissances générales et n'extrapole pas. Cite les sources utiles."
-                        )
-                    },
-                    {
-                        "role": "user",
-                        "content": ...
-                    }
-                ]
-            )
+                            {
+                                "role": "system",
+                                "content": (
+                                    "Réponds uniquement à partir des extraits fournis et de la réponse précédente. "
+                                    "Si un auteur, un texte ou un concept précis mentionné dans la demande d'éclaircissement "
+                                    "n'apparaît pas dans les extraits, dis-le clairement dès la première phrase "
+                                    "(ex. : 'Les sources disponibles ne mentionnent pas [X].') avant d'indiquer, "
+                                    "si utile, ce que disent les sources sur le thème général. "
+                                    "N'utilise jamais tes connaissances générales et n'extrapole pas. Cite les sources utiles."
+                                )
+                            },
+                            {
+                                "role": "user",
+                                "content": (
+                                    f"Question initiale : {st.session_state['derniere_question']}\n"
+                                    f"Réponse précédente : {st.session_state['derniere_reponse']}\n"
+                                    f"Extraits :\n{contexte_ecl}\n\n"
+                                    f"Demande d'éclaircissement : {demande_ecl}"
+                                )
+                            }
+                        ]
+                    )
                     rep_ecl = comp_ecl.choices[0].message.content
 
                     texte_oral_ecl = re.sub(r'\\[[^\\]]+\]', '', rep_ecl)
