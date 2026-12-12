@@ -196,8 +196,7 @@ if "derniere_reponse" in st.session_state:
                         model="gpt-4o-mini",
                         temperature=0,
                         messages=[
-                            {
-                                {
+                    {
                         "role": "system",
                         "content": (
                             "Réponds uniquement à partir des extraits fournis et de la réponse précédente. "
@@ -208,8 +207,12 @@ if "derniere_reponse" in st.session_state:
                             "N'utilise jamais tes connaissances générales et n'extrapole pas. Cite les sources utiles."
                         )
                     },
-                        ]
-                    )
+                    {
+                        "role": "user",
+                        "content": ...
+                    }
+                ]
+            )
                     rep_ecl = comp_ecl.choices[0].message.content
 
                     texte_oral_ecl = re.sub(r'\\[[^\\]]+\]', '', rep_ecl)
