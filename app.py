@@ -16,7 +16,7 @@ def nettoyer_pour_oral(texte, liste_passages):
     return re.sub(r'\s+', ' ', texte).strip()
 
 st.set_page_config(page_title="Assistant Audios", page_icon="🎙️", layout="centered")
-st.title("🎙️ Explorer les transcriptions des audios et des vidéos d'Eric Tolone")
+st.title("🎙️ Explorons les transcriptions des audios et des vidéos d'Eric Tolone")
 st.markdown("""
     <style>
     #MainMenu {visibility: hidden;}
