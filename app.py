@@ -213,7 +213,7 @@ if "derniere_reponse" in st.session_state:
                                     f"Question initiale : {st.session_state['derniere_question']}\n"
                                     f"Réponse précédente : {st.session_state['derniere_reponse']}\n"
                                     f"Extraits :\n{contexte_ecl}\n\n"
-                                    f"Demande d'éclaircissement : {demande_ecl}"
+                                    f"Demande d'éclaircissement : {eclaircissement}"
                                 )
                             }
                         ]
