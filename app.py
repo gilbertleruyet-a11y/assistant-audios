@@ -49,7 +49,7 @@ if st.button("🔄 Nouvelle question"):
 rid = st.session_state.get("reset_id", 0)
 mode_oral = False
 audio_value = st.audio_input(
-    "🎙️ Poser une question à voix haute",
+    "🎙️ Posez une question à voix haute",
     key=f"audio_{rid}"
 )
 question_ecrite = st.text_input(
