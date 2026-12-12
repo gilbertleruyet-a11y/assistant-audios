@@ -106,13 +106,18 @@ if question and question != st.session_state.get("derniere_question"):
                 temperature=0,
                 messages=[
                     {
+                        "role": "system", 
                         "content": (
                             "Réponds uniquement à partir des extraits fournis. "
                             "Si un auteur, un texte ou un concept précis mentionné dans la question "
-                            "(comme Spinoza, etc.) n'apparaît pas dans les extraits, dis-le clairement dès la première phrase "
-                            "(ex. : 'Les sources disponibles ne mentionnent pas [X].') avant d'indiquer, si utile, ce que disent les sources sur le thème général. "
+                            "n'apparaît pas dans les extraits, dis-le clairement dès la première phrase "
+                            "(ex. : 'Les sources disponibles ne mentionnent pas [X].') avant d'indiquer, "
+                            "si utile, ce que disent les sources sur le thème général. "
                             "N'utilise jamais tes connaissances générales et n'extrapole pas. Cite les sources utiles."
                         )
+                    },
+                    {
+                        "role": "user",
 
             st.session_state["derniere_question"] = question
             st.session_state["derniere_reponse"] = completion.choices[0].message.content
