@@ -97,7 +97,7 @@ if question and question != st.session_state.get("derniere_question"):
             st.warning("Aucun passage pertinent trouvé.")
         else:
             contexte = "\n\n---\n\n".join(
-                f"[{p['source_name']}] {p['content']}" for p in passages
+               f"[{p['source_name']}] {p['content']}" for p in passages
             )
 
             # 3. Générer la réponse
@@ -105,8 +105,6 @@ if question and question != st.session_state.get("derniere_question"):
                 model="gpt-4o-mini",
                 temperature=0,
                 messages=[
-                    {
-                        messages=[
                     {
                         "role": "system",
                         "content": (
@@ -123,6 +121,7 @@ if question and question != st.session_state.get("derniere_question"):
                         "content": f"Extraits :\n{contexte}\n\nQuestion : {question}"
                     }
                 ]
+            )
 
             st.session_state["derniere_question"] = question
             st.session_state["derniere_reponse"] = completion.choices[0].message.content
