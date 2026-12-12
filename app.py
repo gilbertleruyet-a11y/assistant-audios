@@ -168,14 +168,15 @@ if "derniere_reponse" in st.session_state:
                         model="whisper-1",
                         file=audio_ecl
                     ).text
+                    requete_ecl = f"{st.session_state['derniere_question']} {q_ecl}"
 
                     emb_ecl = openai_client.embeddings.create(
-                        input=q_ecl,
+                        input=requete_ecl,
                         model="text-embedding-3-small"
                     ).data[0].embedding
 
                     res_ecl = supabase.rpc("match_document_sections_hybrid", {
-                        "query_text": q_ecl,
+                        "query_text": requete_ecl,
                         "query_embedding": emb_ecl,
                         "match_threshold": 0.35,
                         "match_count": 30
