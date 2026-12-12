@@ -229,6 +229,16 @@ if "derniere_reponse" in st.session_state:
             st.divider()
 
         st.write(st.session_state["derniere_reponse"])
+        contenu_export = (
+            f"Question :\n{st.session_state.get('derniere_question', '')}\n\n"
+            f"Réponse :\n{st.session_state['derniere_reponse']}"
+        )
+        st.download_button(
+            label="📥 Conserver / Télécharger la réponse (.txt)",
+            data=contenu_export,
+            file_name="reponse_assistant.txt",
+            mime="text/plain"
+        )
 
         with st.expander("Voir les passages sources"):
             for p in st.session_state.get("derniers_passages", []):
