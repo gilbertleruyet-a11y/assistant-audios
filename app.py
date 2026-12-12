@@ -106,7 +106,9 @@ if question and question != st.session_state.get("derniere_question"):
                 temperature=0,
                 messages=[
                     {
-                        "role": "system", 
+                        messages=[
+                    {
+                        "role": "system",
                         "content": (
                             "Réponds uniquement à partir des extraits fournis. "
                             "Si un auteur, un texte ou un concept précis mentionné dans la question "
@@ -118,6 +120,9 @@ if question and question != st.session_state.get("derniere_question"):
                     },
                     {
                         "role": "user",
+                        "content": f"Extraits :\n{contexte}\n\nQuestion : {question}"
+                    }
+                ]
 
             st.session_state["derniere_question"] = question
             st.session_state["derniere_reponse"] = completion.choices[0].message.content
