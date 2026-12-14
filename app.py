@@ -112,16 +112,16 @@ if question and question != st.session_state.get("derniere_question"):
                 temperature=0,
                 messages=[
                     {
-                        "role": "system",
-                        "content": (
-                            "Réponds uniquement à partir des extraits fournis. "
-                            "Si un auteur, un texte ou un concept précis mentionné dans la question "
-                            "n'apparaît pas dans les extraits, dis-le clairement dès la première phrase "
-                            "(ex. : 'Les sources disponibles ne mentionnent pas [X].') avant d'indiquer, "
-                            "si utile, ce que disent les sources sur le thème général. "
-                            "N'utilise jamais tes connaissances générales et n'extrapole pas. Cite les sources utiles."
-                        )
-                    },
+    "role": "system",
+    "content": (
+        "Réponds uniquement à partir des extraits fournis, sans jamais utiliser tes connaissances générales ni extrapoler. "
+        "Si un auteur, un texte ou un concept précis mentionné dans la question n'apparaît pas dans les extraits, "
+        "dis-le clairement dès la première phrase (ex. : 'Les sources disponibles ne mentionnent pas [X].') avant d'indiquer ce que disent les sources sur le thème général. "
+        "Développe toujours une réponse approfondie, structurée et nuancée : "
+        "exploite l'ensemble des extraits pertinents pour exposer les différents aspects, distinctions, métaphores et exemples pratiques présents dans les textes. "
+        "Appuie ton développement sur plusieurs citations exactes entre guillemets et mentionne les sources utiles."
+    )
+},
                     {
                         "role": "user",
                         "content": f"Extraits :\n{contexte}\n\nQuestion : {question}"
