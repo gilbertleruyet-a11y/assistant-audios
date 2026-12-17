@@ -20,9 +20,9 @@ st.subheader("🎙️ Enseignements d'Éric Tolone")
 
 with st.expander("ℹ️ Comment ça fonctionne ?"):
     st.write(
-        "Les réponses sont générées à partir de textes, d'audio et de vidéo du corpus. "
+        "Les réponses sont générées à partir de textes, d'audios et de vidéos du corpus. "
         "Posez des questions précises et concises. "
-        "L'assistant ne brode pas et signale explicitement lorsqu'une information ne figure pas dans les textes."
+        "L'assistant ne brode pas et signale explicitement lorsqu'une information ne figure pas dans les textes. "
         "Merci de noter votre degré de satisfaction en bas de la réponse. "
     )
 st.markdown("""
