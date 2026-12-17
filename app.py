@@ -21,6 +21,7 @@ st.subheader("🎙️ Enseignements d'Éric Tolone")
 with st.expander("ℹ️ Comment ça fonctionne ?"):
     st.write(
         "Les réponses sont générées exclusivement à partir des sources audio et vidéo du corpus. "
+        "Posez des questions précises et concises."
         "L'assistant ne brode pas et signale explicitement lorsqu'une information ne figure pas dans les textes."
     )
 st.markdown("""
