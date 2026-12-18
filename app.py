@@ -1,3 +1,4 @@
+import random
 import re
 import streamlit.components.v1 as components
 import streamlit as st
@@ -16,7 +17,7 @@ def nettoyer_pour_oral(texte, liste_passages):
     return re.sub(r'\s+', ' ', texte).strip()
 
 st.set_page_config(page_title="Assistant Audios", page_icon="🎙️", layout="centered")
-st.subheader("🎙️ Enseignements d'Éric Tolone")
+st.subheader("🎙️ Enseignement d'Éric Tolone")
 
 with st.expander("ℹ️ Comment ça fonctionne ?"):
     st.write(
@@ -46,7 +47,18 @@ if not st.session_state.get("authentifie"):
 # Connexion sécurisée via les Secrets de Streamlit
 openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 supabase = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
+if "fleche_verbale" not in st.session_state:
+    res_f = supabase.table("document_sections").select("content").ilike("source_name", "%verbales%").execute()
+    lignes = [
+        l.strip()
+        for row in (res_f.data or [])
+        for l in row["content"].splitlines()
+        if len(l.strip()) > 10
+    ]
+    st.session_state["fleche_verbale"] = random.choice(lignes) if lignes else ""
 
+if st.session_state["fleche_verbale"]:
+    st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
 if "reset_id" not in st.session_state:
     st.session_state["reset_id"] = 0
 
