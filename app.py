@@ -160,6 +160,9 @@ if question and question != st.session_state.get("derniere_question"):
             st.session_state["audio_eclaircissement"] = None
             if mode_oral:
                 texte_oral = nettoyer_pour_oral(st.session_state["derniere_reponse"], passages)
+                # Supprime tout ce qui est entre parenthèses pour la voix uniquement
+                texte_oral = re.sub(r'\s*\\([^)]*\\)', '', texte_oral)
+                texte_oral = re.sub(r'\s+([.,;:!?])', r'\1', texte_oral).strip()
                 audio_rep = openai_client.audio.speech.create(
                     model="tts-1",
                     voice="nova",
