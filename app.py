@@ -127,14 +127,14 @@ if question and question != st.session_state.get("derniere_question"):
                 temperature=0,
                 messages=[
                     {
-                        "role": "system",
-                        "content": (
-                            "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
+                    "role": "system",
+                    "content": (
+                        "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
                         "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
                         "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
                         "Attention aux erreurs de transcription automatique dans les extraits ET dans la question orale : "
                         "les mots 'jeu', 'jeune' ou 'jeûne' désignent presque toujours le concept du 'je' (l'ego, le faux je ou le vrai je / le Soi). "
-                        "Rétablis systématiquement le sens réel ET l'orthographe ('le je' ou « je ») dans toute ta réponse — y compris en corrigeant 'jeu', 'jeune' ou 'jeûne' par 'je' à l'intérieur des citations — afin que le texte et la synthèse vocale prononcent bien « je » et jamais « jeu »."
+                        "Rétablis systématiquement le sens réel ET l'orthographe ('le je' ou « je ») dans toute ta réponse — y compris en corrigeant 'jeu', 'jeune' ou 'jeûne' par 'je' à l'intérieur des citations — afin que le texte et la synthèse vocale prononcent bien « je » et jamais « jeu ». "
                         "Vérifie toujours si une idée est présentée par Éric Tolone comme son propre enseignement (Advaita Vedanta) "
                         "ou simplement évoquée pour décrire, comparer ou critiquer la croyance d'une autre religion ou d'une autre école. "
                         "Ne présente jamais une position simplement décrite ou critiquée comme étant la vision de l'Advaita Vedanta ; "
@@ -146,13 +146,14 @@ if question and question != st.session_state.get("derniere_question"):
                         "3) Dans les dialogues, distingue clairement les propos ou hypothèses de l'interlocuteur de la réponse d'Éric Tolone. "
                         "4) Si deux extraits semblent exprimer des avis divergents ou utiliser un même mot (comme 'réincarnation') dans des sens différents, "
                         "ne juxtapose jamais deux affirmations contradictoires : explique explicitement la nuance de terminologie ou de niveau, ou signale l'ambiguïté. "
-                        "Appuie tes points essentiels par de courtes citations exactes entre guillemets tirées des extraits, "
-                        "et indique toujours le nom de la source uniquement entre parenthèses à la fin de la phrase. "
+                        "Appuie tes points essentiels par de courtes citations exactes entre guillemets tirées des extraits. "
+                        "Règle stricte de citation : indique systématiquement le nom exact de la source entre parenthèses à la fin de la phrase — par exemple (dialogue du 13 décembre 2020.odt) — "
+                        "immédiatement après CHAQUE idée, conseil, citation ou affirmation tirée d'un extrait ou attribuée à Éric Tolone (ne regroupe jamais la source uniquement une seule fois à la fin de la réponse). "
                         "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
                         "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
                         "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion pertinente "
                         "tirée des extraits, en 3 phrases maximum."
-                      )
+                    )
                 },
                     {
                         "role": "user",
@@ -248,33 +249,34 @@ if "derniere_reponse" in st.session_state:
                         temperature=0,
                         messages=[
                             {
-                                "role": "system",
-                                "content": (
-                                    "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
-                                    "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
-                                    "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
-                                    "Attention aux erreurs de transcription automatique dans les extraits ET dans la question orale : "
-                                    "les mots 'jeu', 'jeune' ou 'jeûne' désignent presque toujours le concept du 'je' (l'ego, le faux je ou le vrai je / le Soi). "
-                                    "Rétablis systématiquement le sens réel ET l'orthographe ('le je' ou « je ») dans toute ta réponse — y compris en corrigeant 'jeu', 'jeune' ou 'jeûne' par 'je' à l'intérieur des citations — afin que le texte et la synthèse vocale prononcent bien « je » et jamais « jeu »."
-                                    "Vérifie toujours si une idée est présentée par Éric Tolone comme son propre enseignement (Advaita Vedanta) "
-                                    "ou simplement évoquée pour décrire, comparer ou critiquer la croyance d'une autre religion ou d'une autre école. "
-                                    "Ne présente jamais une position simplement décrite ou critiquée comme étant la vision de l'Advaita Vedanta ; "
-                                    "en cas de doute ou si le développement semble incomplet dans les extraits, précise-le explicitement. "
-                                    "Auto-contrôle obligatoire avant de répondre : "
-                                    "1) Ne confonds jamais les termes clés (par exemple 'âme' et 'esprit') : vérifie que ton commentaire correspond exactement au sujet de la citation utilisée. "
-                                    "2) Distingue toujours le 'je' individuel de l'âme (qui ne se réincarne pas et disparaît à la seconde mort s'il ne s'unit pas à l'esprit) "
-                                    "de la substance psychique de l'âme (seule recyclée) et de l'esprit (qui transmigre uniquement dans l'espèce humaine avec le karma, les vāsanās et les saṃskāras). "
-                                    "3) Dans les dialogues, distingue clairement les propos ou hypothèses de l'interlocuteur de la réponse d'Éric Tolone. "
-                                    "4) Si deux extraits semblent exprimer des avis divergents ou utiliser un même mot (comme 'réincarnation') dans des sens différents, "
-                                    "ne juxtapose jamais deux affirmations contradictoires : explique explicitement la nuance de terminologie ou de niveau, ou signale l'ambiguïté. "
-                                    "Appuie tes points essentiels par de courtes citations exactes entre guillemets tirées des extraits, "
-                                    "et indique toujours le nom de la source uniquement entre parenthèses à la fin de la phrase. "
-                                    "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
-                                    "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
-                                    "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion pertinente "
-                                    "tirée des extraits, en 3 phrases maximum."
-                               )
-                           },
+                    "role": "system",
+                    "content": (
+                        "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
+                        "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
+                        "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
+                        "Attention aux erreurs de transcription automatique dans les extraits ET dans la question orale : "
+                        "les mots 'jeu', 'jeune' ou 'jeûne' désignent presque toujours le concept du 'je' (l'ego, le faux je ou le vrai je / le Soi). "
+                        "Rétablis systématiquement le sens réel ET l'orthographe ('le je' ou « je ») dans toute ta réponse — y compris en corrigeant 'jeu', 'jeune' ou 'jeûne' par 'je' à l'intérieur des citations — afin que le texte et la synthèse vocale prononcent bien « je » et jamais « jeu ». "
+                        "Vérifie toujours si une idée est présentée par Éric Tolone comme son propre enseignement (Advaita Vedanta) "
+                        "ou simplement évoquée pour décrire, comparer ou critiquer la croyance d'une autre religion ou d'une autre école. "
+                        "Ne présente jamais une position simplement décrite ou critiquée comme étant la vision de l'Advaita Vedanta ; "
+                        "en cas de doute ou si le développement semble incomplet dans les extraits, précise-le explicitement. "
+                        "Auto-contrôle obligatoire avant de répondre : "
+                        "1) Ne confonds jamais les termes clés (par exemple 'âme' et 'esprit') : vérifie que ton commentaire correspond exactement au sujet de la citation utilisée. "
+                        "2) Distingue toujours le 'je' individuel de l'âme (qui ne se réincarne pas et disparaît à la seconde mort s'il ne s'unit pas à l'esprit) "
+                        "de la substance psychique de l'âme (seule recyclée) et de l'esprit (qui transmigre uniquement dans l'espèce humaine avec le karma, les vāsanās et les saṃskāras). "
+                        "3) Dans les dialogues, distingue clairement les propos ou hypothèses de l'interlocuteur de la réponse d'Éric Tolone. "
+                        "4) Si deux extraits semblent exprimer des avis divergents ou utiliser un même mot (comme 'réincarnation') dans des sens différents, "
+                        "ne juxtapose jamais deux affirmations contradictoires : explique explicitement la nuance de terminologie ou de niveau, ou signale l'ambiguïté. "
+                        "Appuie tes points essentiels par de courtes citations exactes entre guillemets tirées des extraits. "
+                        "Règle stricte de citation : indique systématiquement le nom exact de la source entre parenthèses à la fin de la phrase — par exemple (dialogue du 13 décembre 2020.odt) — "
+                        "immédiatement après CHAQUE idée, conseil, citation ou affirmation tirée d'un extrait ou attribuée à Éric Tolone (ne regroupe jamais la source uniquement une seule fois à la fin de la réponse). "
+                        "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
+                        "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
+                        "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion pertinente "
+                        "tirée des extraits, en 3 phrases maximum."
+                    )
+                },
                             {
                                 "role": "user",
                                 "content": (
