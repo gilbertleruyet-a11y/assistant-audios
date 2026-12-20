@@ -80,9 +80,10 @@ question = ""
 if audio_value is not None:
     with st.spinner("Transcription de votre voix..."):
         transcription = openai_client.audio.transcriptions.create(
-            model="whisper-1",
+            model="gpt-4o-transcribe",
             file=audio_value,
-            language="fr"
+            language="fr",
+            prompt="Dialogue spirituel, Advaita Vedanta, Éric Tolone. Notions : le « je », le vrai je, le faux je, le Soi, l'ego, l'âme, l'esprit, ahamkara."
         )
         question = transcription.text
         mode_oral = True
