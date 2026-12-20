@@ -101,7 +101,7 @@ if question and question != st.session_state.get("derniere_question"):
         res = supabase.rpc("match_document_sections_hybrid", {
             "query_text": question,
             "query_embedding": emb,
-            "match_threshold": 0.25,
+            "match_threshold": 0.18,
             "match_count": 30
         }).execute()
 
@@ -128,11 +128,14 @@ if question and question != st.session_state.get("derniere_question"):
                     {
     "role": "system",
     "content": (
+    "content": (
     "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
-    "Si la question porte sur un sujet sérieux (auteur, fait, concept) absent des extraits, dis-le simplement sans forcer de lien. "
+    "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
+    "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
+    "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
     "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
-    "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion courte et pertinente "
-    "tirée des extraits fournis (par exemple sur la quête, l'attention ou le soi), en 3 phrases maximum."
+    "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion pertinente "
+    "tirée des extraits, en 3 phrases maximum."
 )
 },
                     {
@@ -200,7 +203,7 @@ if "derniere_reponse" in st.session_state:
                     res_ecl = supabase.rpc("match_document_sections_hybrid", {
                         "query_text": requete_ecl,
                         "query_embedding": emb_ecl,
-                        "match_threshold": 0.25,
+                        "match_threshold": 0.18,
                         "match_count": 30
                     }).execute()
 
@@ -223,11 +226,13 @@ if "derniere_reponse" in st.session_state:
                                 "role": "system",
                                "content": (
                                    "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
-                                   "Si la question porte sur un sujet sérieux (auteur, fait, concept) absent des extraits, dis-le simplement sans forcer de lien. "
+                                   "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
+                                   "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
+                                   "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
                                    "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
-                                   "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion courte et pertinente "
-                                   "tirée des extraits fournis (par exemple sur la quête, l'attention ou le soi), en 3 phrases maximum."
-                              )
+                                   "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion pertinente "
+                                   "tirée des extraits, en 3 phrases maximum."
+                               )
                             },
                             {
                                 "role": "user",
