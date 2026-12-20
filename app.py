@@ -185,22 +185,23 @@ if question and question != st.session_state.get("derniere_question"):
                     model="tts-1",
                     voice="nova",
                     input=texte_oral[:4096]
-                )
                 st.session_state["dernier_audio"] = audio_rep.content
+                st.session_state["jouer_audio"] = True
             else:
                 st.session_state["dernier_audio"] = None
+
 if "derniere_reponse" in st.session_state:
     with st.chat_message("user"):
         st.write(st.session_state["derniere_question"])
 
     with st.chat_message("assistant"):
-    if st.session_state.get("dernier_audio"):
-        st.audio(
-            st.session_state["dernier_audio"],
-            format="audio/mp3",
-            autoplay=st.session_state.get("jouer_audio", False)
-        )
-        st.session_state["jouer_audio"] = False
+        if st.session_state.get("dernier_audio"):
+            st.audio(
+                st.session_state["dernier_audio"],
+                format="audio/mp3",
+                autoplay=st.session_state.get("jouer_audio", False)
+            )
+            st.session_state["jouer_audio"] = False
 
         if st.session_state.get("mode_oral") and not st.session_state.get("eclaircissement_utilise"):
             st.info("💡 Besoin d'un éclaircissement sur cette réponse ? (1 seul possible)")
