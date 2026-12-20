@@ -165,9 +165,10 @@ if question and question != st.session_state.get("derniere_question"):
                         "Règle stricte de citation : indique systématiquement le nom exact de la source entre parenthèses à la fin de la phrase — par exemple (dialogue du 13 décembre 2020.odt) — "
                         "immédiatement après CHAQUE idée, conseil, citation ou affirmation tirée d'un extrait ou attribuée à Éric Tolone (ne regroupe jamais la source uniquement une seule fois à la fin de la réponse). "
                         "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
-                        "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
-                        "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion pertinente "
-                        "tirée des extraits, en 3 phrases maximum."
+                        "EXCEPTION PRIORITAIRE — Question ludique ou hors sujet (comme 'Où est Charlie ?') : "
+                        "dans ce cas précis, N'APPLIQUE SURTOUT PAS la règle des 400 à 500 mots. "
+                        "Réponds en UN SEUL court paragraphe de 3 phrases très courtes maximum (50 mots au total grand maximum) : "
+                        "1 phrase d'humour montrant que tu n'es pas dupe, suivie de 1 à 2 phrases très brèves reliant cela à une réflexion des extraits (avec la source entre parenthèses)."
                     )
                 },
                     {
