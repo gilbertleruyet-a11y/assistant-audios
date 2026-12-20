@@ -128,13 +128,12 @@ if question and question != st.session_state.get("derniere_question"):
                     {
     "role": "system",
     "content": (
-        "Réponds uniquement à partir des extraits fournis, sans jamais utiliser tes connaissances générales ni extrapoler. "
-        "Si un auteur, un texte ou un concept précis mentionné dans la question n'apparaît pas dans les extraits, "
-        "dis-le clairement dès la première phrase (ex. : 'Les sources disponibles ne mentionnent pas [X].') avant d'indiquer ce que disent les sources sur le thème général. "
-        "Développe toujours une réponse approfondie, structurée et nuancée : "
-        "exploite l'ensemble des extraits pertinents pour exposer les différents aspects, distinctions, métaphores et exemples pratiques présents dans les textes. "
-        "Appuie ton développement sur plusieurs citations exactes entre guillemets et mentionne les sources utiles."
-    )
+    "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
+    "Si la question porte sur un sujet sérieux (auteur, fait, concept) absent des extraits, dis-le simplement sans forcer de lien. "
+    "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
+    "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion courte et pertinente "
+    "tirée des extraits fournis (par exemple sur la quête, l'attention ou le soi), en 3 phrases maximum."
+)
 },
                     {
                         "role": "user",
@@ -201,7 +200,7 @@ if "derniere_reponse" in st.session_state:
                     res_ecl = supabase.rpc("match_document_sections_hybrid", {
                         "query_text": requete_ecl,
                         "query_embedding": emb_ecl,
-                        "match_threshold": 0.35,
+                        "match_threshold": 0.25,
                         "match_count": 30
                     }).execute()
 
