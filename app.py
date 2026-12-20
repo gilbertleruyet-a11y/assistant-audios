@@ -101,8 +101,8 @@ if question and question != st.session_state.get("derniere_question"):
         res = supabase.rpc("match_document_sections_hybrid", {
             "query_text": question,
             "query_embedding": emb,
-            "match_threshold": 0.15,
-            "match_count": 15
+            "match_threshold": 0.25,
+            "match_count": 30
         }).execute()
 
         passages = [
