@@ -221,14 +221,13 @@ if "derniere_reponse" in st.session_state:
                         messages=[
                             {
                                 "role": "system",
-                                "content": (
-                                    "Réponds uniquement à partir des extraits fournis et de la réponse précédente. "
-                                    "Si un auteur, un texte ou un concept précis mentionné dans la demande d'éclaircissement "
-                                    "n'apparaît pas dans les extraits, dis-le clairement dès la première phrase "
-                                    "(ex. : 'Les sources disponibles ne mentionnent pas [X].') avant d'indiquer, "
-                                    "si utile, ce que disent les sources sur le thème général. "
-                                    "N'utilise jamais tes connaissances générales et n'extrapole pas. Cite les sources utiles."
-                                )
+                               "content": (
+                                   "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
+                                   "Si la question porte sur un sujet sérieux (auteur, fait, concept) absent des extraits, dis-le simplement sans forcer de lien. "
+                                   "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
+                                   "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion courte et pertinente "
+                                   "tirée des extraits fournis (par exemple sur la quête, l'attention ou le soi), en 3 phrases maximum."
+                              )
                             },
                             {
                                 "role": "user",
