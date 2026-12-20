@@ -176,7 +176,7 @@ if question and question != st.session_state.get("derniere_question"):
             st.session_state["question_eclaircissement"] = None
             st.session_state["reponse_eclaircissement"] = None
             st.session_state["audio_eclaircissement"] = None
-            if mode_oral:
+           if mode_oral:
                 texte_oral = nettoyer_pour_oral(st.session_state["derniere_reponse"], passages)
                 # Supprime tout ce qui est entre parenthèses pour la voix uniquement
                 texte_oral = re.sub(r'\s*\\([^)]*\\)', '', texte_oral)
@@ -190,6 +190,8 @@ if question and question != st.session_state.get("derniere_question"):
                 st.session_state["jouer_audio"] = True
             else:
                 st.session_state["dernier_audio"] = None
+
+            st.session_state["reset_id"] = rid + 1
 
 if "derniere_reponse" in st.session_state:
     with st.chat_message("user"):
