@@ -131,14 +131,18 @@ if question and question != st.session_state.get("derniere_question"):
                             "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
                             "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
                             "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
+                            "Vérifie toujours si une idée est présentée par Éric Tolone comme son propre enseignement (Advaita Vedanta) "
+                            "ou simplement évoquée pour décrire, comparer ou critiquer la croyance d'une autre religion ou d'une autre école. "
+                            "Ne présente jamais une position simplement décrite ou critiquée comme étant la vision de l'Advaita Vedanta ; "
+                            "en cas de doute ou si le développement semble incomplet dans les extraits, précise-le explicitement. "
                             "Appuie tes points essentiels par de courtes citations exactes entre guillemets tirées des extraits, "
                             "et indique toujours le nom de la source uniquement entre parenthèses à la fin de la phrase. "
                             "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
                             "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
                             "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion pertinente "
                             "tirée des extraits, en 3 phrases maximum."
-                        )
-                   },
+                      )
+                },
                     {
                         "role": "user",
                         "content": f"Extraits :\n{contexte}\n\nQuestion : {question}"
@@ -229,6 +233,10 @@ if "derniere_reponse" in st.session_state:
                                     "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
                                     "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
                                     "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
+                                    "Vérifie toujours si une idée est présentée par Éric Tolone comme son propre enseignement (Advaita Vedanta) "
+                                    "ou simplement évoquée pour décrire, comparer ou critiquer la croyance d'une autre religion ou d'une autre école. "
+                                    "Ne présente jamais une position simplement décrite ou critiquée comme étant la vision de l'Advaita Vedanta ; "
+                                    "en cas de doute ou si le développement semble incomplet dans les extraits, précise-le explicitement. "
                                     "Appuie tes points essentiels par de courtes citations exactes entre guillemets tirées des extraits, "
                                     "et indique toujours le nom de la source uniquement entre parenthèses à la fin de la phrase. "
                                     "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
