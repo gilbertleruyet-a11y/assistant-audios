@@ -185,6 +185,7 @@ if question and question != st.session_state.get("derniere_question"):
                     model="tts-1",
                     voice="nova",
                     input=texte_oral[:4096]
+                )
                 st.session_state["dernier_audio"] = audio_rep.content
                 st.session_state["jouer_audio"] = True
             else:
