@@ -63,6 +63,21 @@ if "reset_id" not in st.session_state:
     st.session_state["reset_id"] = 0
 
 if st.button("🔄 Nouvelle question"):
+    for cle in [
+        "derniere_question",
+        "derniere_reponse",
+        "dernier_audio",
+        "jouer_audio",
+        "passages",
+        "avis_envoye",
+        "feedback_id",
+        "mode_oral",
+        "eclaircissement_utilise",
+        "question_eclaircissement",
+        "reponse_eclaircissement",
+        "audio_eclaircissement",
+    ]:
+        st.session_state.pop(cle, None)
     st.session_state["reset_id"] += 1
     st.rerun()
 
