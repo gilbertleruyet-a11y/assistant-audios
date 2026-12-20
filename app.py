@@ -126,18 +126,17 @@ if question and question != st.session_state.get("derniere_question"):
                 temperature=0,
                 messages=[
                     {
-    "role": "system",
-    "content": (
-    "content": (
-    "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
-    "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
-    "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
-    "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
-    "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
-    "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion pertinente "
-    "tirée des extraits, en 3 phrases maximum."
-)
-},
+                        "role": "system",
+                        "content": (
+                           "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
+                           "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
+                           "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
+                           "Si la question porte sur un sujet sérieux absent des extraits, dis-le simplement sans forcer de lien. "
+                           "En revanche, si la question est manifestement ludique ou hors sujet (comme 'Où est Charlie ?'), "
+                           "montre avec humour que tu n'es pas dupe en une phrase, puis glisse brièvement une réflexion pertinente "
+                           "tirée des extraits, en 3 phrases maximum."
+                      )
+                  },
                     {
                         "role": "user",
                         "content": f"Extraits :\n{contexte}\n\nQuestion : {question}"
