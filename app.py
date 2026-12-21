@@ -299,7 +299,7 @@ if "derniere_reponse" in st.session_state:
                         "EXCEPTION PRIORITAIRE — Question ludique ou hors sujet (comme 'Où est Charlie ?') : "
                         "dans ce cas précis, N'APPLIQUE SURTOUT PAS la règle des 400 à 500 mots. "
                         "Réponds en UN SEUL court paragraphe de 3 phrases très courtes maximum (50 mots au total grand maximum) : "
-                        "1 phrase d'humour montrant que tu n'es pas dupe, suivie de 1 à 2 phrases très brèves reliant cela à une réflexion des extraits (avec la source entre parenthèses).""
+                        "1 phrase d'humour montrant que tu n'es pas dupe, suivie de 1 à 2 phrases très brèves reliant cela à une réflexion des extraits (avec la source entre parenthèses)."
                     )
                 },
                             {
