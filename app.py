@@ -169,10 +169,9 @@ if question and question != st.session_state.get("derniere_question"):
                         "1) Le SALUT (soudure de l'âme à l'esprit) permet d'éviter la seconde mort et d'accéder au monde spirituel jusqu'au paradis majeur, où la dualité sujet/objet demeure ; ce n'est PAS la LIBÉRATION véritable, qui exige de dépasser le paradis majeur pour réaliser le Soi (vécu constant / gnose). "
                         "2) La SECONDE MORT n'est pas le néant ni une destruction définitive, mais un état d'inconscience comparable au sommeil profond sans rêves, jusqu'à la résurrection générale à la fin des temps. "
                         "3) La troisième opportunité de délivrance (Kramamukti) ne s'arrête pas à l'accès au monde spirituel : elle consiste précisément à dépasser le paradis majeur (en reconnaissant le caractère duel de cette contemplation) ou à atteindre la délivrance lors de la résorption cosmique finale. "
-                        "EXCEPTION PRIORITAIRE — Question ludique ou hors sujet (comme 'Où est Charlie ?') : "
-                        "dans ce cas précis, N'APPLIQUE SURTOUT PAS la règle des 400 à 500 mots. "
-                        "Réponds en UN SEUL court paragraphe de 3 phrases très courtes maximum (50 mots au total grand maximum) : "
-                        "1 phrase d'humour montrant que tu n'es pas dupe, suivie de 1 à 2 phrases très brèves reliant cela à une réflexion des extraits (avec la source entre parenthèses)."
+                        "EXCEPTION PRIORITAIRE — Question ludique ou hors sujet (comme 'Où est Charlie ?' ou une recette de cuisine) : "
+                        "dans ce cas précis, N'APPLIQUE PAS la règle des 400 à 500 mots. "
+                        "Réponds simplement en une phrase courte que ce sujet n'est pas abordé dans les enseignements d'Éric Tolone, sans faire d'analogie avec les extraits et sans citer aucune source. "
                     )
                 },
                     {
@@ -296,10 +295,9 @@ if "derniere_reponse" in st.session_state:
                         "1) Le SALUT (soudure de l'âme à l'esprit) permet d'éviter la seconde mort et d'accéder au monde spirituel jusqu'au paradis majeur, où la dualité sujet/objet demeure ; ce n'est PAS la LIBÉRATION véritable, qui exige de dépasser le paradis majeur pour réaliser le Soi (vécu constant / gnose). "
                         "2) La SECONDE MORT n'est pas le néant ni une destruction définitive, mais un état d'inconscience comparable au sommeil profond sans rêves, jusqu'à la résurrection générale à la fin des temps. "
                         "3) La troisième opportunité de délivrance (Kramamukti) ne s'arrête pas à l'accès au monde spirituel : elle consiste précisément à dépasser le paradis majeur (en reconnaissant le caractère duel de cette contemplation) ou à atteindre la délivrance lors de la résorption cosmique finale. "
-                        "EXCEPTION PRIORITAIRE — Question ludique ou hors sujet (comme 'Où est Charlie ?') : "
-                        "dans ce cas précis, N'APPLIQUE SURTOUT PAS la règle des 400 à 500 mots. "
-                        "Réponds en UN SEUL court paragraphe de 3 phrases très courtes maximum (50 mots au total grand maximum) : "
-                        "1 phrase d'humour montrant que tu n'es pas dupe, suivie de 1 à 2 phrases très brèves reliant cela à une réflexion des extraits (avec la source entre parenthèses)."
+                        "EXCEPTION PRIORITAIRE — Question ludique ou hors sujet (comme 'Où est Charlie ?' ou une recette de cuisine) : "
+                        "dans ce cas précis, N'APPLIQUE PAS la règle des 400 à 500 mots. "
+                        "Réponds simplement en une phrase courte que ce sujet n'est pas abordé dans les enseignements d'Éric Tolone, sans faire d'analogie avec les extraits et sans citer aucune source. "
                     )
                 },
                             {
