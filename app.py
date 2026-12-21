@@ -246,7 +246,7 @@ if "derniere_reponse" in st.session_state:
                         "query_text": requete_ecl,
                         "query_embedding": emb_ecl,
                         "match_threshold": 0.18,
-                        "match_count": 30
+                        "match_count": 40
                     }).execute()
 
                     passages_ecl = [
@@ -346,7 +346,7 @@ if "derniere_reponse" in st.session_state:
         )
 
         with st.expander("Voir les passages sources"):
-            for p in st.session_state.get("derniers_passages", []):
+            for p in st.session_state.get("derniers_passages", [])[:5]:
                 st.markdown(f"**{p['source_name']}** ({p['similarity']:.0%})")
                 st.caption(p["content"])
 
