@@ -351,11 +351,15 @@ if "derniere_reponse" in st.session_state:
         if not st.session_state.get("avis_envoye"):
             with st.form("form_avis"):
                 note = st.radio(
-                    "Cette réponse vous a-t-elle été utile ?",
-                    options=[1, 2, 3, 4, 5],
-                    format_func=lambda x: "⭐" * x,
-                    horizontal=True,
-                    index=4
+                    "Votre avis sur la réponse :",
+                    options=[
+                        "✅ La 1re réponse a levé le doute",
+                        "💡 L'éclaircissement a clarifié la réponse",
+                        "🌫️ Les réponses ne m'ont pas davantage éclairé",
+                        "😕 Les réponses ne m'ont pas satisfait",
+                        "❌ Réponse erronée"
+                    ],
+                    index=0
                 )
                 if st.form_submit_button("Envoyer mon avis"):
                     if st.session_state.get("feedback_id"):
