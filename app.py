@@ -216,12 +216,22 @@ if "derniere_reponse" in st.session_state:
                 "Posez votre demande d'éclaircissement à l'oral",
                 key=f"ecl_{hash(st.session_state['derniere_question'])}"
             )
+             audio_ecl = st.audio_input("🎤 Demander un éclaircissement à l'oral", key="audio_ecl")
+            texte_ecl = st.text_input("✍️ Ou écrivez votre demande d'éclaircissement :", key="texte_ecl")
+
+            q_ecl = ""
             if audio_ecl is not None:
-                with st.spinner("Recherche de l'éclaircissement..."):
+                with st.spinner("Transcription de votre demande..."):
                     q_ecl = openai_client.audio.transcriptions.create(
-                        model="whisper-1",
-                        file=audio_ecl
+                        model="gpt-4o-transcribe",
+                        file=audio_ecl,
+                        language="fr"
                     ).text
+            elif texte_ecl:
+                q_ecl = texte_ecl
+
+            if q_ecl:
+                with st.spinner("Recherche de l'éclaircissement..."):
                     requete_ecl = f"{st.session_state['derniere_question']} {q_ecl}"
 
                     emb_ecl = openai_client.embeddings.create(
