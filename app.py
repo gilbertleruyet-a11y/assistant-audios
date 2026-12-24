@@ -349,28 +349,40 @@ if "derniere_reponse" in st.session_state:
 
         st.divider()
         if not st.session_state.get("avis_envoye"):
-            with st.form("form_avis"):
-                note = st.radio(
-                    "Votre avis sur la réponse :",
-                    options=[
-                        "✅ La 1re réponse a levé le doute",
-                        "💡 L'éclaircissement a clarifié la réponse",
-                        "🌫️ Les réponses ne m'ont pas davantage éclairé",
-                        "😕 Les réponses ne m'ont pas satisfait",
-                        "❌ Réponse erronée"
-                    ],
-                    index=0
+            q_hash = hash(st.session_state["derniere_question"])
+            note = st.radio(
+                "Votre avis sur la réponse :",
+                options=[
+                    "✅ La 1re réponse a levé le doute",
+                    "💡 L'éclaircissement a clarifié la réponse",
+                    "🌫️ Les réponses ne m'ont pas davantage éclairé",
+                    "😕 Les réponses ne m'ont pas satisfait",
+                    "❌ Réponse erronée"
+                ],
+                index=0,
+                key=f"note_{q_hash}"
+            )
+            raison = ""
+            if note == "❌ Réponse erronée":
+                raison = st.text_area(
+                    "Précisez l'erreur :",
+                    height=75,
+                    key=f"raison_{q_hash}"
                 )
-                if st.form_submit_button("Envoyer mon avis"):
-                    if st.session_state.get("feedback_id"):
-                        supabase.table("feedback").update({"note": note}).eq("id", st.session_state["feedback_id"]).execute()
-                    else:
-                        supabase.table("feedback").insert({
-                            "question": st.session_state["derniere_question"],
-                            "reponse": st.session_state["derniere_reponse"],
-                            "note": note
-                        }).execute()
-                    st.session_state["avis_envoye"] = True
-                    st.rerun()
+            if st.button("Envoyer mon avis", key=f"btn_avis_{q_hash}"):
+                data_avis = {
+                    "note": note,
+                    "commentaire": raison.strip() if raison.strip() else None
+                }
+                if st.session_state.get("feedback_id"):
+                    supabase.table("feedback").update(data_avis).eq("id", st.session_state["feedback_id"]).execute()
+                else:
+                    supabase.table("feedback").insert({
+                        "question": st.session_state["derniere_question"],
+                        "reponse": st.session_state["derniere_reponse"],
+                        **data_avis
+                    }).execute()
+                st.session_state["avis_envoye"] = True
+                st.rerun()
         else:
             st.success("Merci pour votre avis !")
