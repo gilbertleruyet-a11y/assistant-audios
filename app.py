@@ -363,9 +363,14 @@ if "derniere_reponse" in st.session_state:
                 key=f"note_{q_hash}"
             )
             raison = ""
-            if note == "❌ Réponse erronée":
+            if note in ["😕 Les réponses ne m'ont pas satisfait", "❌ Réponse erronée"]:
+                label_raison = (
+                    "Précisez l'erreur :"
+                    if note == "❌ Réponse erronée"
+                    else "Précisez ce qui ne vous a pas satisfait :"
+                )
                 raison = st.text_area(
-                    "Précisez l'erreur :",
+                    label_raison,
                     height=75,
                     key=f"raison_{q_hash}"
                 )
