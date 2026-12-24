@@ -248,7 +248,8 @@ if "derniere_reponse" in st.session_state:
                     )
 
                     comp_ecl = openai_client.chat.completions.create(
-                        model="gpt-4o-mini",
+                        model="gpt-6-luna",
+                        reasoning_effort="none",
                         temperature=0,
                         messages=[
                             {
