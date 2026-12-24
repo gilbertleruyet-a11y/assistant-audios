@@ -202,22 +202,17 @@ if "derniere_reponse" in st.session_state:
         st.write(st.session_state["derniere_question"])
 
     with st.chat_message("assistant"):
-        if st.session_state.get("dernier_audio"):
-            st.audio(
-                st.session_state["dernier_audio"],
-                format="audio/mp3",
-                autoplay=st.session_state.get("jouer_audio", False)
-            )
-            st.session_state["jouer_audio"] = False
-
-        if st.session_state.get("mode_oral") and not st.session_state.get("eclaircissement_utilise"):
+        if not st.session_state.get("eclaircissement_utilise"):
             st.info("💡 Besoin d'un éclaircissement sur cette réponse ? (1 seul possible)")
+            q_hash = hash(st.session_state["derniere_question"])
             audio_ecl = st.audio_input(
-                "Posez votre demande d'éclaircissement à l'oral",
-                key=f"ecl_{hash(st.session_state['derniere_question'])}"
+                "🎤 Demander un éclaircissement à l'oral",
+                key=f"ecl_audio_{q_hash}"
             )
-             audio_ecl = st.audio_input("🎤 Demander un éclaircissement à l'oral", key="audio_ecl")
-            texte_ecl = st.text_input("✍️ Ou écrivez votre demande d'éclaircissement :", key="texte_ecl")
+            texte_ecl = st.text_input(
+                "✍️ Ou écrivez votre demande d'éclaircissement :",
+                key=f"ecl_texte_{q_hash}"
+            )
 
             q_ecl = ""
             if audio_ecl is not None:
@@ -256,7 +251,6 @@ if "derniere_reponse" in st.session_state:
                     contexte_ecl = "\n\n---\n\n".join(
                         f"[{p['source_name']}] {p['content']}" for p in passages_ecl
                     )
-
                     comp_ecl = openai_client.chat.completions.create(
                         model="gpt-6-luna",
                         reasoning_effort="none",
