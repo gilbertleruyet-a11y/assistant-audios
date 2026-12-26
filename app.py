@@ -303,11 +303,14 @@ if "derniere_reponse" in st.session_state:
                     )
                     rep_ecl = comp_ecl.choices[0].message.content
 
+                    rep_ecl = comp_ecl.choices.message.content
+
                     texte_oral_ecl = re.sub(r'\\[[^\\]]+\]', '', rep_ecl)
-                    texte_oral_ecl = re.sub(r'\\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source)[^)]*\\)', '', texte_oral_ecl, flags=re.IGNORECASE)
+                    texte_oral_ecl = re.sub(r'\s*\\([^)]*\\)', '', texte_oral_ecl)
                     texte_oral_ecl = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte_oral_ecl)
                     for src in sorted({p['source_name'] for p in passages_ecl}, key=len, reverse=True):
                         texte_oral_ecl = texte_oral_ecl.replace(src, '')
+                    texte_oral_ecl = re.sub(r'\s+([.,;:!?])', r'\1', texte_oral_ecl)
                     texte_oral_ecl = re.sub(r'\s+', ' ', texte_oral_ecl).strip()
 
                     audio_rep_ecl = openai_client.audio.speech.create(
