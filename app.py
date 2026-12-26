@@ -362,11 +362,11 @@ if "derniere_reponse" in st.session_state:
         if st.session_state.get("reponse_eclaircissement"):
             st.markdown(f"🗣️ **Éclaircissement demandé :** {st.session_state['question_eclaircissement']}")
             if st.session_state.get("audio_eclaircissement"):
-                st.audio(st.session_state["audio_eclaircissement"], format="audio/mp3", autoplay=True)
+                st.audio(st.session_state["audio_eclaircissement"], format="audio/wav", autoplay=True)
             st.write(st.session_state["reponse_eclaircissement"])
             st.divider()
         if st.session_state.get("dernier_audio"):
-            st.audio(st.session_state["dernier_audio"], format="audio/mp3", autoplay=st.session_state.pop("jouer_audio", False))
+            st.audio(st.session_state["dernier_audio"], format="audio/wav", autoplay=st.session_state.pop("jouer_audio", False))
 
         st.write(st.session_state["derniere_reponse"])
         st.write(st.session_state["derniere_reponse"])
