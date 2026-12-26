@@ -283,7 +283,7 @@ if "derniere_reponse" in st.session_state:
                     "content": (
                         "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
                         "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
-                        "(environ 400 à 500 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
+                        "(environ 600 à 800 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
                         "Attention aux erreurs de transcription automatique dans les extraits ET dans la question orale : "
                         "les mots 'jeu', 'jeune' ou 'jeûne' désignent presque toujours le concept du 'je' (l'ego, le faux je ou le vrai je / le Soi). "
                         "Rétablis systématiquement le sens réel ET l'orthographe ('le je' ou « je ») dans toute ta réponse — y compris en corrigeant 'jeu', 'jeune' ou 'jeûne' par 'je' à l'intérieur des citations — afin que le texte et la synthèse vocale prononcent bien « je » et jamais « jeu ». "
@@ -308,7 +308,7 @@ if "derniere_reponse" in st.session_state:
                         "3) La troisième opportunité de délivrance (Kramamukti) ne s'arrête pas à l'accès au monde spirituel : elle consiste précisément à dépasser le paradis majeur (en reconnaissant le caractère duel de cette contemplation) ou à atteindre la délivrance lors de la résorption cosmique finale. "
                         "INTERDICTION D'INTERPRÉTER OU DE DEVINER — Si un terme technique, une métaphore ou un lien logique précis mentionné dans la question n'est pas explicitement expliqué dans les extraits fournis, ne l'interprète jamais, ne devine pas son sens et n'utilise aucune formulation hypothétique (interdiction stricte d'écrire 'peut être vu comme', 'semble signifier', 'pourrait symboliser' ou 'probablement'). Indique simplement en une phrase que les extraits remontés ne détaillent pas ce point précis, et réponds uniquement sur les éléments clairement présents dans les sources. "
                         "EXCEPTION PRIORITAIRE — Question ludique ou hors sujet (comme 'Où est Charlie ?' ou une recette de cuisine) : "
-                        "dans ce cas précis, N'APPLIQUE PAS la règle des 400 à 500 mots. "
+                        "dans ce cas précis, N'APPLIQUE PAS la règle des 600 à 800 mots. "
                         "Réponds simplement en une phrase courte que ce sujet n'est pas abordé dans les enseignements d'Éric Tolone, sans faire d'analogie avec les extraits et sans citer aucune source. "
                     )
                 },
