@@ -5,6 +5,29 @@ import streamlit as st
 from openai import OpenAI
 from supabase import create_client
 def nettoyer_pour_oral(texte, liste_passages):
+def generer_audio_complet(texte, client, limite=3800):
+    morceaux, bloc = [], ""
+    for paragraphe in texte.split("\n"):
+        if len(bloc) + len(paragraphe) + 1 <= limite:
+            bloc = f"{bloc}\n{paragraphe}".strip()
+        else:
+            if bloc:
+                morceaux.append(bloc)
+            while len(paragraphe) > limite:
+                coupe = paragraphe.rfind(". ", 0, limite)
+                coupe = coupe + 1 if coupe != -1 else limite
+                morceaux.append(paragraphe[:coupe].strip())
+                paragraphe = paragraphe[coupe:].strip()
+            bloc = paragraphe
+    if bloc:
+        morceaux.append(bloc)
+
+    audio_total = b""
+    for m in morceaux:
+        if m:
+            rep = client.audio.speech.create(model="tts-1", voice="nova", input=m)
+            audio_total += rep.content
+    return audio_total  
     texte = re.sub(r'\[[^\]]+\]', '', texte)
     texte = re.sub(r'\([^)]*(?:\.pdf|\.odt|\.docx?|\.txt|source|tome)[^)]*\)', '', texte, flags=re.IGNORECASE)
     texte = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte)
