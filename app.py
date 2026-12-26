@@ -51,7 +51,8 @@ def generer_audio_complet(texte, client, limite=3800):
         wf.setsampwidth(2)
         wf.setframerate(24000)
         wf.writeframes(pcm_total)
-    return buf.getvalue()st.subheader("🎙️ Enseignement d'Éric Tolone")
+    return buf.getvalue()
+    st.subheader("🎙️ Enseignement d'Éric Tolone")
 
 with st.expander("ℹ️ Comment ça fonctionne ?"):
     st.write(
