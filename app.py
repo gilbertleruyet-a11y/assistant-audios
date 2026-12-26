@@ -15,6 +15,7 @@ def nettoyer_pour_oral(texte, liste_passages):
             texte = texte.replace(nom_sans_ext, '')
     texte = re.sub(r'\s+([.,;:!?])', r'\1', texte)
     return re.sub(r'\s+', ' ', texte).strip()
+
 def generer_audio_complet(texte, client, limite=3800):
     morceaux, bloc = [], ""
     for paragraphe in texte.split("\n"):
@@ -37,8 +38,7 @@ def generer_audio_complet(texte, client, limite=3800):
         if m:
             rep = client.audio.speech.create(model="tts-1", voice="nova", input=m)
             audio_total += rep.content
-    return audio_total  
-st.set_page_config(page_title="Assistant Audios", page_icon="🎙️", layout="centered")
+    return audio_totalst.set_page_config(page_title="Assistant Audios", page_icon="🎙️", layout="centered")
 st.subheader("🎙️ Enseignement d'Éric Tolone")
 
 with st.expander("ℹ️ Comment ça fonctionne ?"):
