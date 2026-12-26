@@ -303,7 +303,6 @@ if "derniere_reponse" in st.session_state:
                     )
                     rep_ecl = comp_ecl.choices[0].message.content
 
-                    rep_ecl = comp_ecl.choices.message.content
 
                     texte_oral_ecl = re.sub(r'\\[[^\\]]+\]', '', rep_ecl)
                     texte_oral_ecl = re.sub(r'\s*\\([^)]*\\)', '', texte_oral_ecl)
