@@ -1,3 +1,4 @@
+import io, wave
 import random
 import re
 import streamlit.components.v1 as components
@@ -33,13 +34,24 @@ def generer_audio_complet(texte, client, limite=3800):
     if bloc:
         morceaux.append(bloc)
 
-    audio_total = b""
+    pcm_total = b""
     for m in morceaux:
         if m:
-            rep = client.audio.speech.create(model="tts-1", voice="nova", input=m)
-            audio_total += rep.content
-    return audio_totalst.set_page_config(page_title="Assistant Audios", page_icon="🎙️", layout="centered")
-st.subheader("🎙️ Enseignement d'Éric Tolone")
+            rep = client.audio.speech.create(
+                model="tts-1",
+                voice="nova",
+                response_format="pcm",
+                input=m
+            )
+            pcm_total += rep.content
+
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(24000)
+        wf.writeframes(pcm_total)
+    return buf.getvalue()st.subheader("🎙️ Enseignement d'Éric Tolone")
 
 with st.expander("ℹ️ Comment ça fonctionne ?"):
     st.write(
