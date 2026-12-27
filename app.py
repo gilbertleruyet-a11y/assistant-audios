@@ -94,6 +94,11 @@ if "fleche_verbale" not in st.session_state:
     st.session_state["fleche_verbale"] = random.choice(lignes) if lignes else ""
 if st.session_state["fleche_verbale"]:
     st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
+    if st.button("🔍 Approfondir cette flèche"):
+        st.session_state["question_fleche"] = (
+            f"Explique et approfondis cette phrase d'Éric Tolone : « {st.session_state['fleche_verbale']} »"
+        )
+    
 if "reset_id" not in st.session_state:
     st.session_state["reset_id"] = 0
 
@@ -128,7 +133,13 @@ question_ecrite = st.text_input(
     key=f"texte_{rid}"
 )
 question = ""
-if audio_value is not None:
+if st.session_state["fleche_verbale"]:
+    st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
+    if st.button("🔍 Approfondir cette flèche"):
+        st.session_state["question_fleche"] = (
+            f"Explique et approfondis cette phrase d'Éric Tolone : « {st.session_state['fleche_verbale']} »"
+        )
+elif audio_value is not None:
     with st.spinner("Transcription de votre voix..."):
         transcription = openai_client.audio.transcriptions.create(
             model="gpt-4o-transcribe",
