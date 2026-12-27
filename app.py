@@ -132,10 +132,9 @@ question_ecrite = st.text_input(
     "✍️ Ou écrivez votre question :",
     key=f"texte_{rid}"
 )
-question = ""
 if st.session_state["fleche_verbale"]:
     st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
-    if st.button("🔍 Approfondir cette flèche"):
+    if st.button("🔍 Approfondir cette flèche", key="btn_approfondir_fleche"):
         st.session_state["question_fleche"] = (
             f"Explique et approfondis cette phrase d'Éric Tolone : « {st.session_state['fleche_verbale']} »"
         )
