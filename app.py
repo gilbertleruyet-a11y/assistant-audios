@@ -52,7 +52,7 @@ def generer_audio_complet(texte, client, limite=3800):
         wf.setframerate(24000)
         wf.writeframes(pcm_total)
     return buf.getvalue()
-    st.subheader("🎙️ Enseignement d'Éric Tolone")
+    st.subheader("🎙️Enseignement d'Éric Tolone")
 
 with st.expander("ℹ️ Comment ça fonctionne ?"):
     st.write(
@@ -89,9 +89,9 @@ if "fleche_verbale" not in st.session_state:
         for row in (res_f.data or [])
         for l in row["content"].splitlines()
         if len(l.strip()) > 10
+        and re.match(r'^[A-ZÀ-ÖØ-Þ«"].*[.!?…»"]$', l.strip())
     ]
     st.session_state["fleche_verbale"] = random.choice(lignes) if lignes else ""
-
 if st.session_state["fleche_verbale"]:
     st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
 if "reset_id" not in st.session_state:
@@ -220,12 +220,12 @@ if question and question != st.session_state.get("derniere_question"):
                 # Supprime tout ce qui est entre parenthèses pour la voix uniquement
                 texte_oral = re.sub(r'\s*\\([^)]*\\)', '', texte_oral)
                 texte_oral = re.sub(r'\s+([.,;:!?])', r'\1', texte_oral).strip()
-                audio_rep = openai_client.audio.speech.create(
+                st.session_state["dernier_audio"] = generer_audio_complet(texte_oral, openai_client)
                     model="tts-1",
                     voice="nova",
                     input=texte_oral[:4096]
                 )
-                st.session_state["dernier_audio"] = audio_rep.content
+               st.session_state["dernier_audio"] = generer_audio_complet(texte_oral, openai_client)
                 st.session_state["jouer_audio"] = True
             else:
                 st.session_state["dernier_audio"] = None
@@ -347,7 +347,7 @@ if "derniere_reponse" in st.session_state:
                     texte_oral_ecl = re.sub(r'\s+([.,;:!?])', r'\1', texte_oral_ecl)
                     texte_oral_ecl = re.sub(r'\s+', ' ', texte_oral_ecl).strip()
 
-                    audio_rep_ecl = openai_client.audio.speech.create(
+                    st.session_state["dernier_audio"] = generer_audio_complet(texte_oral, openai_client)
                         model="tts-1",
                         voice="nova",
                         input=texte_oral_ecl[:4096]
@@ -355,7 +355,7 @@ if "derniere_reponse" in st.session_state:
 
                     st.session_state["question_eclaircissement"] = q_ecl
                     st.session_state["reponse_eclaircissement"] = rep_ecl
-                    st.session_state["audio_eclaircissement"] = audio_rep_ecl.content
+                    st.session_state["dernier_audio"] = generer_audio_complet(texte_oral, openai_client)
                     st.session_state["eclaircissement_utilise"] = True
                     supabase.table("feedback").insert({"question": q_ecl, "reponse": rep_ecl, "note": None}).execute()
                     st.rerun()
@@ -369,7 +369,6 @@ if "derniere_reponse" in st.session_state:
         if st.session_state.get("dernier_audio"):
             st.audio(st.session_state["dernier_audio"], format="audio/wav", autoplay=st.session_state.pop("jouer_audio", False))
 
-        st.write(st.session_state["derniere_reponse"])
         st.write(st.session_state["derniere_reponse"])
         contenu_export = (
             f"Question :\n{st.session_state.get('derniere_question', '')}\n\n"
