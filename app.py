@@ -99,6 +99,7 @@ if "reset_id" not in st.session_state:
 
 if st.button("🔄 Nouvelle question"):
     for cle in [
+        "fleche_verbale",
         "derniere_question",
         "derniere_reponse",
         "dernier_audio",
