@@ -34,7 +34,7 @@ async def _synthetiser_bloc_realtime(texte, api_key):
                 ),
                 "audio": {
                     "output": {
-                        "format": "pcm16",
+                        "format": {"type": "audio/pcm", "rate": 24000},
                         "voice": "sage",
                     }
                 },
@@ -46,10 +46,12 @@ async def _synthetiser_bloc_realtime(texte, api_key):
             })
             await session.response.create(response={"output_modalities": ["audio"]})
             async for event in session:
-                if event.type == "response.output_audio.delta":
+                if event.type in {"response.output_audio.delta", "response.audio.delta"}:
                     pcm.extend(base64.b64decode(event.delta))
-                elif event.type in {"response.done", "error"}:
+                elif event.type == "response.done":
                     break
+                elif event.type == "error":
+                    raise RuntimeError(getattr(event.error, "message", str(event.error)))
     return bytes(pcm)
 
 def generer_audio_complet(texte, client, limite=3800):
