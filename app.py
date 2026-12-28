@@ -92,21 +92,20 @@ if "fleche_verbale" not in st.session_state:
         if len(l.strip()) > 10
         and re.match(r'^[A-ZÀ-ÖØ-Þ«"].*[.!?…»"]$', l.strip())
     ]
-    st.session_state["fleche_verbale"] = random.choice(lignes) if lignes else ""
-if st.session_state["fleche_verbale"]:
+    if st.session_state["fleche_verbale"]:
     st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
-    if st.button("🔍 Approfondir cette flèche"):
-        st.session_state["question_fleche"] = (
-            f"Explique et approfondis cette phrase d'Éric Tolone : « {st.session_state['fleche_verbale']} »"
-        )
-    if "reset_id" not in st.session_state:
-        st.session_state["reset_id"] = 0
+
+if "reset_id" not in st.session_state:
+    st.session_state["reset_id"] = 0
+
 col1, col2 = st.columns(2)
 
 with col1:
     if st.session_state.get("fleche_verbale"):
         if st.button("🔍 Approfondir cette flèche", use_container_width=True):
-            # Gardez ici votre code existant pour approfondir la flèche
+            st.session_state["question_fleche"] = (
+                f"Explique et approfondis cette phrase d'Éric Tolone : « {st.session_state['fleche_verbale']} »"
+            )
 
 with col2:
     if st.button("🔄 Nouvelle question", use_container_width=True):
@@ -127,7 +126,6 @@ with col2:
             st.session_state.pop(cle, None)
         st.session_state["reset_id"] += 1
         st.rerun()
-if "reset_id" not in st.session_state:
     st.session_state["reset_id"] = 0
 
 if st.button("🔄 Nouvelle question"):
