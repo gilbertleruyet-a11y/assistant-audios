@@ -369,6 +369,8 @@ if "derniere_reponse" in st.session_state:
             st.audio(st.session_state["dernier_audio"], format="audio/wav", autoplay=st.session_state.pop("jouer_audio", False))
 
         st.write(st.session_state["derniere_reponse"])
+
+        contenu_export = (
             f"Question :\n{st.session_state.get('derniere_question', '')}\n\n"
             f"Réponse :\n{st.session_state['derniere_reponse']}"
         )
