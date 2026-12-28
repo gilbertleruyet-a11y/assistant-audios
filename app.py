@@ -400,6 +400,8 @@ if "derniere_reponse" in st.session_state:
                     rep_ecl = comp_ecl.choices[0].message.content
 
                     st.session_state["audio_eclaircissement"] = generer_audio_complet(texte_oral_ecl, openai_client)
+                    texte_oral_ecl = re.sub(r'\s+', ' ', texte_oral_ecl).strip()
+                        st.session_state["audio_eclaircissement"] = generer_audio_complet(texte_oral_ecl, openai_client)
                     else:
                         st.session_state["audio_eclaircissement"] = None
 
