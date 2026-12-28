@@ -93,7 +93,7 @@ if "fleche_verbale" not in st.session_state:
         and re.match(r'^[A-ZÀ-ÖØ-Þ«"].*[.!?…»"]$', l.strip())
     ]
     if st.session_state["fleche_verbale"]:
-    st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
+        st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
 
 if "reset_id" not in st.session_state:
     st.session_state["reset_id"] = 0
