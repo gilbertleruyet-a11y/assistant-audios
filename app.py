@@ -112,6 +112,8 @@ with col1:
 with col2:
     if st.button("🔄 Nouvelle question", use_container_width=True):
         for cle in [
+            "fleche_verbale",
+            "question_fleche",
             "derniere_question",
             "derniere_reponse",
             "dernier_audio",
