@@ -175,7 +175,6 @@ with col2:
             st.session_state.pop(cle, None)
         st.session_state["reset_id"] += 1
         st.rerun()
-    st.session_state["reset_id"] = 0
 
 
 rid = st.session_state.get("reset_id", 0)
