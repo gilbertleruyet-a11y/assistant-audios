@@ -368,16 +368,22 @@ if "derniere_reponse" in st.session_state:
         if st.session_state.get("dernier_audio"):
             st.audio(st.session_state["dernier_audio"], format="audio/wav", autoplay=st.session_state.pop("jouer_audio", False))
 
-        st.write(st.session_state["derniere_reponse"])
         contenu_export = (
             f"Question :\n{st.session_state.get('derniere_question', '')}\n\n"
             f"Réponse :\n{st.session_state['derniere_reponse']}"
         )
+        if st.session_state.get("reponse_eclaircissement"):
+            contenu_export += (
+                f"\n\n---\n\nÉclaircissement demandé :\n{st.session_state['question_eclaircissement']}\n\n"
+                f"Réponse à l'éclaircissement :\n{st.session_state['reponse_eclaircissement']}"
+            )
+
         st.download_button(
-            label="📥 Conserver / Télécharger la réponse (.txt)",
+            label="📥 Conserver / Télécharger l'échange (.txt)",
             data=contenu_export,
             file_name="reponse_assistant.txt",
-            mime="text/plain"
+            mime="text/plain",
+            key="dl_reponse"
         )
 
         with st.expander("Voir les passages sources"):
