@@ -99,7 +99,35 @@ if st.session_state["fleche_verbale"]:
         st.session_state["question_fleche"] = (
             f"Explique et approfondis cette phrase d'Éric Tolone : « {st.session_state['fleche_verbale']} »"
         )
-    
+    if "reset_id" not in st.session_state:
+    st.session_state["reset_id"] = 0
+
+col1, col2 = st.columns(2)
+
+with col1:
+    if st.session_state.get("fleche_verbale"):
+        if st.button("🔍 Approfondir cette flèche", use_container_width=True):
+            # Gardez ici votre code existant pour approfondir la flèche
+
+with col2:
+    if st.button("🔄 Nouvelle question", use_container_width=True):
+        for cle in [
+            "derniere_question",
+            "derniere_reponse",
+            "dernier_audio",
+            "jouer_audio",
+            "passages",
+            "avis_envoye",
+            "feedback_id",
+            "mode_oral",
+            "eclaircissement_utilise",
+            "question_eclaircissement",
+            "reponse_eclaircissement",
+            "audio_eclaircissement",
+        ]:
+            st.session_state.pop(cle, None)
+        st.session_state["reset_id"] += 1
+        st.rerun()
 if "reset_id" not in st.session_state:
     st.session_state["reset_id"] = 0
 
