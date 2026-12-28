@@ -100,7 +100,7 @@ if st.session_state["fleche_verbale"]:
             f"Explique et approfondis cette phrase d'Éric Tolone : « {st.session_state['fleche_verbale']} »"
         )
     if "reset_id" not in st.session_state:
-    st.session_state["reset_id"] = 0
+        st.session_state["reset_id"] = 0
 col1, col2 = st.columns(2)
 
 with col1:
