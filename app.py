@@ -1,3 +1,4 @@
+import base64
 import io, wave
 import random
 import re
@@ -62,21 +63,22 @@ with st.expander("ℹ️ Comment ça fonctionne ?"):
         "L'assistant ne brode pas et signale explicitement lorsqu'une information ne figure pas dans les textes. "
         "Merci de noter votre degré de satisfaction en bas de la réponse."
     )
-st.markdown("""
-    <style>
-    #MainMenu {visibility: hidden;}
-    header {visibility: hidden;}
-    footer {visibility: hidden;}
-    </style>
+with open("fond.png", "rb") as f:
+    img_b64 = base64.b64encode(f.read()).decode()
+
+st.markdown(f"""
+<style>
+#MainMenu {{visibility: hidden;}}
+header {{visibility: hidden;}}
+footer {{visibility: hidden;}}
+[data-testid="stAppViewContainer"] {{
+    background-image: linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)), url("data:image/png;base64,{img_b64}");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}}
+</style>
 """, unsafe_allow_html=True)
-if not st.session_state.get("authentifie"):
-    with st.form("login_form"):
-        mot_de_passe = st.text_input("🔑 Code d'accès :")
-        valider = st.form_submit_button("Entrer")
-    if valider:
-        if mot_de_passe == st.secrets["APP_PASSWORD"]:
-            st.session_state.authentifie = True
-            st.rerun()
         else:
             st.error("Mot de passe incorrect.")
     st.stop()
