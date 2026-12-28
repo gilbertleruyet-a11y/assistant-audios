@@ -255,6 +255,8 @@ if "derniere_reponse" in st.session_state:
             )
 
             q_ecl = ""
+            mode_oral_ecl = False
+
             if audio_ecl is not None:
                 with st.spinner("Transcription de votre demande..."):
                     q_ecl = openai_client.audio.transcriptions.create(
@@ -262,6 +264,7 @@ if "derniere_reponse" in st.session_state:
                         file=audio_ecl,
                         language="fr"
                     ).text
+                mode_oral_ecl = True
             elif texte_ecl:
                 q_ecl = texte_ecl
 
@@ -343,21 +346,27 @@ if "derniere_reponse" in st.session_state:
                     )
                     rep_ecl = comp_ecl.choices[0].message.content
 
+                    if mode_oral_ecl:
+                        texte_oral_ecl = re.sub(r'\\[[^\\]]+\]', '', rep_ecl)
+                        texte_oral_ecl = re.sub(r'\s*\\([^)]*\\)', '', texte_oral_ecl)
+                        texte_oral_ecl = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte_oral_ecl)
+                        for src in sorted({p['source_name'] for p in passages_ecl}, key=len, reverse=True):
+                            texte_oral_ecl = texte_oral_ecl.replace(src, '')
+                        texte_oral_ecl = re.sub(r'\s+([.,;:!?])', r'\1', texte_oral_ecl)
+                        texte_oral_ecl = re.sub(r'\s+', ' ', texte_oral_ecl).strip()
 
-                    texte_oral_ecl = re.sub(r'\\[[^\\]]+\]', '', rep_ecl)
-                    texte_oral_ecl = re.sub(r'\s*\\([^)]*\\)', '', texte_oral_ecl)
-                    texte_oral_ecl = re.sub(r'(?is)\n\s*[\*\-#]*\s*sources?\s*:.*$', '', texte_oral_ecl)
-                    for src in sorted({p['source_name'] for p in passages_ecl}, key=len, reverse=True):
-                        texte_oral_ecl = texte_oral_ecl.replace(src, '')
-                    texte_oral_ecl = re.sub(r'\s+([.,;:!?])', r'\1', texte_oral_ecl)
-                    texte_oral_ecl = re.sub(r'\s+', ' ', texte_oral_ecl).strip()
+                        audio_rep_ecl = openai_client.audio.speech.create(
+                            model="tts-1",
+                            voice="nova",
+                            input=texte_oral_ecl[:4096]
+                        )
+                        st.session_state["audio_eclaircissement"] = audio_rep_ecl.content
+                    else:
+                        st.session_state["audio_eclaircissement"] = None
 
                     st.session_state["question_eclaircissement"] = q_ecl
                     st.session_state["reponse_eclaircissement"] = rep_ecl
-                    st.session_state["audio_eclaircissement"] = generer_audio_complet(texte_oral_ecl, openai_client)
                     st.session_state["eclaircissement_utilise"] = True
-                    supabase.table("feedback").insert({"question": q_ecl, "reponse": rep_ecl, "note": None}).execute()
-                    st.rerun()
 
         if st.session_state.get("reponse_eclaircissement"):
             st.markdown(f"🗣️ **Éclaircissement demandé :** {st.session_state['question_eclaircissement']}")
