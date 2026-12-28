@@ -1,3 +1,5 @@
+import asyncio
+from openai import AsyncOpenAI
 import base64
 import io, wave
 import random
@@ -18,6 +20,38 @@ def nettoyer_pour_oral(texte, liste_passages):
     texte = re.sub(r'\s+([.,;:!?])', r'\1', texte)
     return re.sub(r'\s+', ' ', texte).strip()
 
+async def _synthetiser_bloc_realtime(texte, api_key):
+    pcm = bytearray()
+    async with AsyncOpenAI(api_key=api_key) as async_client:
+        async with async_client.realtime.connect(model="gpt-realtime-2.1-mini") as session:
+            await session.session.update(session={
+                "type": "realtime",
+                "output_modalities": ["audio"],
+                "instructions": (
+                    "Lis exactement et mot pour mot le texte fourni par l'utilisateur, "
+                    "en français, avec une voix posée et naturelle, sans rien ajouter, "
+                    "sans commenter et sans résumer."
+                ),
+                "audio": {
+                    "output": {
+                        "format": "pcm16",
+                        "voice": "sage",
+                    }
+                },
+            })
+            await session.conversation.item.create(item={
+                "type": "message",
+                "role": "user",
+                "content": [{"type": "input_text", "text": texte}],
+            })
+            await session.response.create(response={"output_modalities": ["audio"]})
+            async for event in session:
+                if event.type == "response.output_audio.delta":
+                    pcm.extend(base64.b64decode(event.delta))
+                elif event.type in {"response.done", "error"}:
+                    break
+    return bytes(pcm)
+
 def generer_audio_complet(texte, client, limite=3800):
     morceaux, bloc = [], ""
     for paragraphe in texte.split("\n"):
@@ -35,25 +69,22 @@ def generer_audio_complet(texte, client, limite=3800):
     if bloc:
         morceaux.append(bloc)
 
-    pcm_total = b""
-    for m in morceaux:
-        if m:
-            rep = client.audio.speech.create(
-                model="tts-1",
-                voice="nova",
-                response_format="pcm",
-                input=m
-            )
-            pcm_total += rep.content
+    async def _tout_generer():
+        pcm_total = bytearray()
+        for m in morceaux:
+            if m:
+                pcm_total.extend(await _synthetiser_bloc_realtime(m, client.api_key))
+        return bytes(pcm_total)
+
+    pcm_final = asyncio.run(_tout_generer())
 
     buf = io.BytesIO()
     with wave.open(buf, "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
         wf.setframerate(24000)
-        wf.writeframes(pcm_total)
-    return buf.getvalue()
-st.subheader("🎙️Enseignement d'Éric Tolone")
+        wf.writeframes(pcm_final)
+    return buf.getvalue()st.subheader("🎙️Enseignement d'Éric Tolone")
 
 with st.expander("ℹ️ Comment ça fonctionne ?"):
     st.write(
