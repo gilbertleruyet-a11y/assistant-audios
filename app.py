@@ -92,9 +92,20 @@ if "fleche_verbale" not in st.session_state:
         if len(l.strip()) > 10
         and re.match(r'^[A-ZÀ-ÖØ-Þ«"].*[.!?…»"]$', l.strip())
     ]
-    if st.session_state["fleche_verbale"]:
+    st.session_state.get("fleche_verbale")
         st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
+if "fleche_verbale" not in st.session_state:
+    res_f = supabase.table("document_sections").select("content").ilike("source_name", "%verbales%").execute()
+    lignes = [
+        l.strip()
+        for row in (res_f.data or [])
+        for l in row["content"].splitlines()
+        if len(l.strip()) > 10
+    ]
+    st.session_state["fleche_verbale"] = random.choice(lignes) if lignes else ""
 
+if st.session_state.get("fleche_verbale"):
+    st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
 if "reset_id" not in st.session_state:
     st.session_state["reset_id"] = 0
 
