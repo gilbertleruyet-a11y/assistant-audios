@@ -79,8 +79,17 @@ footer {{visibility: hidden;}}
 }}
 </style>
 """, unsafe_allow_html=True)
-        else:
-            st.error("Mot de passe incorrect.")
+
+if not st.session_state.get("authentifie"):
+    with st.form("login_form"):
+        mot_de_passe = st.text_input("🔑 Code d'accès :")
+        valider = st.form_submit_button("Entrer")
+        if valider:
+            if mot_de_passe == st.secrets["APP_PASSWORD"]:
+                st.session_state.authentifie = True
+                st.rerun()
+            else:
+                st.error("Mot de passe incorrect.")
     st.stop()
 # Connexion sécurisée via les Secrets de Streamlit
 openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
