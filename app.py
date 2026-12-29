@@ -221,14 +221,14 @@ if question and question != st.session_state.get("derniere_question"):
             "match_count": 30
         }).execute()
 
-        passages_ecl = [
-                        p for p in (res_ecl.data or [])
-                        if "verbale" not in p["source_name"].lower()
-                        and not (
-                            len(re.findall(r'\b\d{1,3}\s*[\.\)\-:]', p["content"])) >= 4
-                            and p["content"].count("?") >= 4
-                        )
-                    ]
+        passages = [
+            p for p in (res.data or [])
+            if "verbale" not in p["source_name"].lower()
+            and not (
+                len(re.findall(r'\b\d{1,3}\s*[\.\)\-:]', p["content"])) >= 4
+                and p["content"].count("?") >= 4
+            )
+        ]
 
         if not passages:
             st.warning("Aucun passage pertinent trouvé.")
