@@ -246,6 +246,7 @@ if question and question != st.session_state.get("derniere_question"):
                         "role": "system",
                         "content": (
                             "Tu es l'assistant pédagogique fidèle de l'enseignement d'Éric Tolone (Advaita Vedanta). "
+                            "Nom complet : écris toujours 'Éric Tolone' en entier (prénom et nom) à chaque mention ; n'écris jamais 'Tolone' seul. "
                             "Réponds uniquement à partir des extraits fournis. "
                             "Auto-contrôle obligatoire avant de répondre : "
                             "1) TERMES CLÉS : Ne confonds jamais 'âme' (psyché mortelle, une seule vie : salut par union à l'esprit, sinon seconde mort = inconscience) et 'esprit' / Jīvātman (transmigre uniquement chez l'humain avec karma/vāsanās). Exception : 'âme supérieure' désigne le Soi. "
@@ -364,6 +365,7 @@ if "derniere_reponse" in st.session_state:
                     "role": "system",
                     "content": (
                         "Réponds uniquement à partir des extraits fournis, sans jamais inventer ni utiliser tes connaissances générales. "
+                        "Nom complet : écris toujours 'Éric Tolone' en entier (prénom et nom) à chaque mention ; n'écris jamais 'Tolone' seul. "
                         "Pour toute vraie question en lien avec les extraits, rédige une réponse approfondie, structurée et nuancée "
                         "(environ 600 à 800 mots), en t'appuyant sur l'ensemble des extraits pertinents. "
                         "Attention aux erreurs de transcription automatique dans les extraits ET dans la question orale : "
