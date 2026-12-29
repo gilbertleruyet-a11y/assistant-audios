@@ -261,7 +261,6 @@ if question and question != st.session_state.get("derniere_question"):
                             "immédiatement après CHAQUE idée, conseil, citation ou affirmation tirée d'un extrait ou attribuée à Éric Tolone (ne regroupe jamais la source uniquement une seule fois à la fin de la réponse). "
                             "INTERDICTION D'INTERPRÉTER OU DE DEVINER — Si un terme technique, une métaphore ou un lien logique précis mentionné dans la question (ou dans une flèche verbale) n'est pas explicitement expliqué dans les extraits fournis, ne l'interprète jamais, ne devine pas son sens et n'utilise aucune formulation hypothétique. Indique simplement en une phrase que les extraits remontés ne mentionnent pas cette image précise, puis réponds uniquement sur les notions clairement présentes dans les sources."
                         ),
-                        ),
                     },
                     {
                         "role": "user",
