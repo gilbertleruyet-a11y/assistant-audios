@@ -297,6 +297,11 @@ if "derniere_reponse" in st.session_state:
         st.write(st.session_state["derniere_question"])
 
     with st.chat_message("assistant"):
+        if st.session_state.get("dernier_audio"):
+            st.audio(st.session_state["dernier_audio"], format="audio/wav", autoplay=st.session_state.pop("jouer_audio", False))
+
+        st.write(st.session_state["derniere_reponse"])
+
         if not st.session_state.get("eclaircissement_utilise"):
             st.info("💡 Besoin d'un éclaircissement sur cette réponse ? (1 seul possible)")
             q_hash = hash(st.session_state["derniere_question"])
@@ -424,10 +429,7 @@ if "derniere_reponse" in st.session_state:
                 st.audio(st.session_state["audio_eclaircissement"], format="audio/wav", autoplay=True)
             st.write(st.session_state["reponse_eclaircissement"])
             st.divider()
-        if st.session_state.get("dernier_audio"):
             st.audio(st.session_state["dernier_audio"], format="audio/wav", autoplay=st.session_state.pop("jouer_audio", False))
-
-        st.write(st.session_state["derniere_reponse"])
 
         contenu_export = (
             f"Question :\n{st.session_state.get('derniere_question', '')}\n\n"
