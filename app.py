@@ -429,7 +429,6 @@ if "derniere_reponse" in st.session_state:
             if st.session_state.get("audio_eclaircissement"):
                 st.audio(st.session_state["audio_eclaircissement"], format="audio/wav", autoplay=True)
             st.write(st.session_state["reponse_eclaircissement"])
-            st.audio(st.session_state["dernier_audio"], format="audio/wav", autoplay=st.session_state.pop("jouer_audio", False))
 
         contenu_export = (
             f"Question :\n{st.session_state.get('derniere_question', '')}\n\n"
