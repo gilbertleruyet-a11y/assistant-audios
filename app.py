@@ -424,11 +424,11 @@ if "derniere_reponse" in st.session_state:
                     st.session_state["eclaircissement_utilise"] = True
 
         if st.session_state.get("reponse_eclaircissement"):
+            st.divider()
             st.markdown(f"🗣️ **Éclaircissement demandé :** {st.session_state['question_eclaircissement']}")
             if st.session_state.get("audio_eclaircissement"):
                 st.audio(st.session_state["audio_eclaircissement"], format="audio/wav", autoplay=True)
             st.write(st.session_state["reponse_eclaircissement"])
-            st.divider()
             st.audio(st.session_state["dernier_audio"], format="audio/wav", autoplay=st.session_state.pop("jouer_audio", False))
 
         contenu_export = (
