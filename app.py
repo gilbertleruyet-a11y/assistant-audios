@@ -130,7 +130,7 @@ if not st.session_state.get("authentifie"):
 openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 supabase = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
 if "fleche_verbale" not in st.session_state:
-    res_f = supabase.table("document_sections").select("content").ilike("source_name", "%verbales%").execute()
+    res_f = supabase.table("document_sections").select("content").ilike("source_name", "%verbale%").execute()
     lignes = [
         l.strip()
         for row in (res_f.data or [])
