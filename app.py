@@ -147,7 +147,7 @@ if mode_page == "📜 Compagnon (Exhortations)":
             if nom_fichier.endswith(".txt"):
                 with open(os.path.join(dossier_exh, nom_fichier), "r", encoding="utf-8") as f:
                     contenu = f.read()
-                blocs = [b.strip() for b in re.split(r'(?m)^\s*===\s*$', contenu) if b.strip()]
+                blocs = [b.strip() for b in re.split(r'(?m)(?=^\s*EXHORTATION\b)', contenu) if b.strip()]
                 for bloc in blocs:
                     lignes = [l.strip() for l in bloc.splitlines() if l.strip()]
                     titre = " — ".join(lignes[:2])[:75] if len(lignes) >= 2 else (lignes[0][:75] if lignes else nom_fichier[:-4])
