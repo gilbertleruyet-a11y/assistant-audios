@@ -186,20 +186,23 @@ if mode_page == "📜 Compagnon (Exhortations)":
         col_audio, col_dl = st.columns(2)
         with col_audio:
             if st.button("🎧 Écouter l'exhortation", use_container_width=True):
-               instructions_exh = (
-    "Lis exactement et mot pour mot ce texte spirituel en français, "
-    "sans rien ajouter, sans commenter et sans résumer. "
-    "Adopte le ton d'un maître spirituel bienveillant et sage : "
-    "parle très lentement, avec gravité, douceur et profondeur. "
-    "Marque de vraies pauses silencieuses après chaque phrase et chaque paragraphe "
-    "pour laisser à l'auditeur le temps de s'imprégner et de méditer."
-)
-caches[choix_idx] = generer_audio_complet(
-    texte_exh,
-    openai_client,
-    instructions=instructions_exh,
-    voice="ash"  # ou "cedar" / "verse" — plus chaleureux et posés que "sage"
-)
+                with st.spinner("Préparation de la lecture vocale..."):
+                    caches = st.session_state.setdefault("audios_exh", {})
+                    if choix_idx not in caches:
+                        instructions_exh = (
+                            "Lis exactement et mot pour mot ce texte spirituel en français, "
+                            "sans rien ajouter, sans commenter et sans résumer. "
+                            "Adopte le ton d'un maître spirituel bienveillant et sage : "
+                            "parle très lentement, avec gravité, douceur et profondeur. "
+                            "Marque de vraies pauses silencieuses après chaque phrase et chaque paragraphe "
+                            "pour laisser à l'auditeur le temps de s'imprégner et de méditer."
+                        )
+                        caches[choix_idx] = generer_audio_complet(
+                            texte_exh,
+                            openai_client,
+                            instructions=instructions_exh,
+                            voice="ash"
+                        )
         with col_dl:
             st.download_button(
                 label="📥 Télécharger (.txt)",
