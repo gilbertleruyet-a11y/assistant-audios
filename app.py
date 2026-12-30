@@ -189,18 +189,19 @@ if mode_page == "📜 Compagnon (Exhortations)":
                     caches = st.session_state.setdefault("audios_exh", {})
                     if choix_idx not in caches:
                         instructions_exh = (
+                            texte_lent = re.sub(r'([.!?])\s+', r'... ', texte_exh)
+                        instructions_exh = (
                             "Lis exactement et mot pour mot ce texte spirituel en français, "
-                            "sans rien ajouter, sans commenter et sans résumer. "
-                            "Adopte le ton d'un maître spirituel bienveillant et sage : "
-                            "parle très lentement, avec gravité, douceur et profondeur. "
-                            "Marque de vraies pauses silencieuses après chaque phrase et chaque paragraphe "
-                            "pour laisser à l'auditeur le temps de s'imprégner et de méditer."
+                            "comme une méditation guidée. "
+                            "Parle très lentement, à voix calme, grave et posée, "
+                            "en marquant un long silence à chaque point de suspension."
                         )
                         caches[choix_idx] = generer_audio_complet(
-                            texte_exh,
+                            texte_lent,
                             openai_client,
                             instructions=instructions_exh,
-                            voice="ash"
+                            voice="ash",
+                            vitesse=0.88
                         )
         with col_dl:
             st.download_button(
