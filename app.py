@@ -197,8 +197,9 @@ if mode_page == "📜 Compagnon (Exhortations)":
         if choix_idx in st.session_state.get("audios_exh", {}):
             st.audio(st.session_state["audios_exh"][choix_idx], format="audio/wav", autoplay=True)
 
+        texte_propre = "\n".join(ligne.lstrip() for ligne in texte_exh.splitlines())
         with st.container(border=True):
-            st.markdown(texte_exh.replace("\n", "  \n"))
+            st.markdown(texte_propre.replace("\n", "  \n"))
 
     st.stop()
 if "fleche_verbale" not in st.session_state:
