@@ -129,6 +129,70 @@ if not st.session_state.get("authentifie"):
 # Connexion sécurisée via les Secrets de Streamlit
 openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 supabase = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
+mode_page = st.radio(
+    "Navigation",
+    ["💬 Assistant (Questions / Réponses)", "📜 Compagnon (Exhortations)"],
+    horizontal=True,
+    label_visibility="collapsed"
+)
+
+if mode_page == "📜 Compagnon (Exhortations)":
+    st.subheader("📜 Compagnon spirituel — Exhortations")
+    dossier_exh = "exhortations"
+    fichiers_exh = (
+        sorted([f for f in os.listdir(dossier_exh) if f.endswith(".txt")])
+        if os.path.isdir(dossier_exh) else []
+    )
+
+    if not fichiers_exh:
+        st.info("Aucune exhortation trouvée. Ajoutez des fichiers .txt dans le dossier 'exhortations/' sur GitHub.")
+    else:
+        col_sel, col_hasard = st.columns([3, 1])
+        with col_hasard:
+            if st.button("🎲 Au hasard", use_container_width=True):
+                st.session_state["exh_choisie"] = random.choice(fichiers_exh)
+
+        index_defaut = (
+            fichiers_exh.index(st.session_state["exh_choisie"])
+            if st.session_state.get("exh_choisie") in fichiers_exh else 0
+        )
+        with col_sel:
+            choix_exh = st.selectbox(
+                "Choisissez une exhortation :",
+                fichiers_exh,
+                index=index_defaut,
+                format_func=lambda f: f[:-4].replace("_", " "),
+                label_visibility="collapsed"
+            )
+            st.session_state["exh_choisie"] = choix_exh
+
+        chemin_exh = os.path.join(dossier_exh, choix_exh)
+        with open(chemin_exh, "r", encoding="utf-8") as f:
+            texte_exh = f.read()
+
+        col_audio, col_dl = st.columns(2)
+        with col_audio:
+            if st.button("🎧 Écouter l'exhortation", use_container_width=True):
+                with st.spinner("Préparation de la lecture vocale..."):
+                    caches = st.session_state.setdefault("audios_exh", {})
+                    if choix_exh not in caches:
+                        caches[choix_exh] = generer_audio_complet(texte_exh, openai_client)
+        with col_dl:
+            st.download_button(
+                label="📥 Télécharger (.txt)",
+                data=texte_exh,
+                file_name=choix_exh,
+                mime="text/plain",
+                use_container_width=True
+            )
+
+        if choix_exh in st.session_state.get("audios_exh", {}):
+            st.audio(st.session_state["audios_exh"][choix_exh], format="audio/wav", autoplay=True)
+
+        with st.container(border=True):
+            st.markdown(texte_exh.replace("\n", "  \n"))
+
+    st.stop()
 if "fleche_verbale" not in st.session_state:
     res_f = supabase.table("document_sections").select("content").ilike("source_name", "%verbale%").execute()
     lignes = [
