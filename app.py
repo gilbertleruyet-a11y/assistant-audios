@@ -58,13 +58,13 @@ async def _synthetiser_bloc_realtime(texte, api_key, instructions=None, voice="s
     return bytes(pcm)
 
 def generer_audio_complet(texte, client, limite=3800, instructions=None, voice="sage"):
-    # ... (gardez le découpage en morceaux tel quel)
-    async def _tout_generer():
-        pcm_total = bytearray()
-        for m in morceaux:
-            if m:
-                pcm_total.extend(await _synthetiser_bloc_realtime(m, client.api_key, instructions, voice))
-        return bytes(pcm_total)
+    morceaux, bloc = [], ""
+    for paragraphe in texte.split("\n"):
+        if len(bloc) + len(paragraphe) + 1 <= limite:
+            bloc = f"{bloc}\n{paragraphe}".strip()
+        else:
+            if bloc:
+                morceaux.append(bloc)
             while len(paragraphe) > limite:
                 coupe = paragraphe.rfind(". ", 0, limite)
                 coupe = coupe + 1 if coupe != -1 else limite
@@ -78,11 +78,10 @@ def generer_audio_complet(texte, client, limite=3800, instructions=None, voice="
         pcm_total = bytearray()
         for m in morceaux:
             if m:
-                pcm_total.extend(await _synthetiser_bloc_realtime(m, client.api_key))
+                pcm_total.extend(await _synthetiser_bloc_realtime(m, client.api_key, instructions, voice))
         return bytes(pcm_total)
 
     pcm_final = asyncio.run(_tout_generer())
-
     buf = io.BytesIO()
     with wave.open(buf, "wb") as wf:
         wf.setnchannels(1)
