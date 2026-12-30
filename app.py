@@ -183,13 +183,12 @@ if mode_page == "📜 Compagnon (Exhortations)":
         titre_exh, texte_exh = exhortations[choix_idx]
 
         col_audio, col_dl = st.columns(2)
-        with col_audio:
+       with col_audio:
             if st.button("🎧 Écouter l'exhortation", use_container_width=True):
                 with st.spinner("Préparation de la lecture vocale..."):
                     caches = st.session_state.setdefault("audios_exh", {})
                     if choix_idx not in caches:
-                        instructions_exh = (
-                            texte_lent = re.sub(r'([.!?])\s+', r'... ', texte_exh)
+                        texte_lent = re.sub(r'([.!?])\s+', r'... ', texte_exh)
                         instructions_exh = (
                             "Lis exactement et mot pour mot ce texte spirituel en français, "
                             "comme une méditation guidée. "
