@@ -57,7 +57,7 @@ async def _synthetiser_bloc_realtime(texte, api_key, instructions=None, voice="s
                     raise RuntimeError(getattr(event.error, "message", str(event.error)))
     return bytes(pcm)
 
-def generer_audio_complet(texte, client, limite=3800, instructions=None, voice="sage"):
+def generer_audio_complet(texte, client, limite=3800, instructions=None, voice="sage", vitesse=1.0):
     morceaux, bloc = [], ""
     for paragraphe in texte.split("\n"):
         if len(bloc) + len(paragraphe) + 1 <= limite:
@@ -86,7 +86,7 @@ def generer_audio_complet(texte, client, limite=3800, instructions=None, voice="
     with wave.open(buf, "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
-        wf.setframerate(24000)
+        wf.setframerate(int(24000 * vitesse))
         wf.writeframes(pcm_final)
     return buf.getvalue()
 st.subheader("🎙️Enseignement d'Éric Tolone")
