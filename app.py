@@ -21,22 +21,24 @@ def nettoyer_pour_oral(texte, liste_passages):
     texte = re.sub(r'\s+([.,;:!?])', r'\1', texte)
     return re.sub(r'\s+', ' ', texte).strip()
 
-async def _synthetiser_bloc_realtime(texte, api_key):
+async def _synthetiser_bloc_realtime(texte, api_key, instructions=None, voice="sage"):
     pcm = bytearray()
+    if instructions is None:
+        instructions = (
+            "Lis exactement et mot pour mot le texte fourni par l'utilisateur, "
+            "en français, avec une voix posée et naturelle, sans rien ajouter, "
+            "sans commenter et sans résumer."
+        )
     async with AsyncOpenAI(api_key=api_key) as async_client:
         async with async_client.realtime.connect(model="gpt-realtime-2.1-mini") as session:
             await session.session.update(session={
                 "type": "realtime",
                 "output_modalities": ["audio"],
-                "instructions": (
-                    "Lis exactement et mot pour mot le texte fourni par l'utilisateur, "
-                    "en français, avec une voix posée et naturelle, sans rien ajouter, "
-                    "sans commenter et sans résumer."
-                ),
+                "instructions": instructions,
                 "audio": {
                     "output": {
                         "format": {"type": "audio/pcm", "rate": 24000},
-                        "voice": "sage",
+                        "voice": voice,
                     }
                 },
             })
@@ -55,14 +57,14 @@ async def _synthetiser_bloc_realtime(texte, api_key):
                     raise RuntimeError(getattr(event.error, "message", str(event.error)))
     return bytes(pcm)
 
-def generer_audio_complet(texte, client, limite=3800):
-    morceaux, bloc = [], ""
-    for paragraphe in texte.split("\n"):
-        if len(bloc) + len(paragraphe) + 1 <= limite:
-            bloc = f"{bloc}\n{paragraphe}".strip()
-        else:
-            if bloc:
-                morceaux.append(bloc)
+def generer_audio_complet(texte, client, limite=3800, instructions=None, voice="sage"):
+    # ... (gardez le découpage en morceaux tel quel)
+    async def _tout_generer():
+        pcm_total = bytearray()
+        for m in morceaux:
+            if m:
+                pcm_total.extend(await _synthetiser_bloc_realtime(m, client.api_key, instructions, voice))
+        return bytes(pcm_total)
             while len(paragraphe) > limite:
                 coupe = paragraphe.rfind(". ", 0, limite)
                 coupe = coupe + 1 if coupe != -1 else limite
@@ -184,10 +186,20 @@ if mode_page == "📜 Compagnon (Exhortations)":
         col_audio, col_dl = st.columns(2)
         with col_audio:
             if st.button("🎧 Écouter l'exhortation", use_container_width=True):
-                with st.spinner("Préparation de la lecture vocale..."):
-                    caches = st.session_state.setdefault("audios_exh", {})
-                    if choix_idx not in caches:
-                        caches[choix_idx] = generer_audio_complet(texte_exh, openai_client)
+               instructions_exh = (
+    "Lis exactement et mot pour mot ce texte spirituel en français, "
+    "sans rien ajouter, sans commenter et sans résumer. "
+    "Adopte le ton d'un maître spirituel bienveillant et sage : "
+    "parle très lentement, avec gravité, douceur et profondeur. "
+    "Marque de vraies pauses silencieuses après chaque phrase et chaque paragraphe "
+    "pour laisser à l'auditeur le temps de s'imprégner et de méditer."
+)
+caches[choix_idx] = generer_audio_complet(
+    texte_exh,
+    openai_client,
+    instructions=instructions_exh,
+    voice="ash"  # ou "cedar" / "verse" — plus chaleureux et posés que "sage"
+)
         with col_dl:
             st.download_button(
                 label="📥 Télécharger (.txt)",
