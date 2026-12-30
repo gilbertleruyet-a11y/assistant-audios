@@ -92,12 +92,15 @@ st.subheader("🎙️Enseignement d'Éric Tolone")
 
 with st.expander("ℹ️ Comment ça fonctionne ?"):
     st.write(
-        "Si vous le souhaitez, vous pouvez d'abord cliquer sur « 🔍 Approfondir cette flèche » pour explorer la citation affichée, "
-        "ou poser directement votre question (à l'oral ou à l'écrit) de manière précise et concise. "
-        "Vous avez la possibilité également de demander un éclaicissement d'un aspect de la réponse si nécessaire. "
-        "Sachez que les réponses sont générées uniquement à partir de textes, d'audios et de vidéos du corpus, "
-        "et l'assistant ne brode pas mais signale explicitement lorsqu'une information ne figure pas dans les textes. "
-        "Merci de noter votre degré de satisfaction en bas de la réponse."
+        "En haut de la page, vous pouvez choisir entre deux modes :\n\n"
+        "- **💬 Assistant (Questions / Réponses)** : cliquez sur « 🔍 Approfondir cette flèche » pour explorer la citation affichée, "
+        "ou posez directement votre question (à l'oral ou à l'écrit) de manière précise et concise. "
+        "Vous pouvez également demander un éclaircissement sur un aspect de la réponse si nécessaire. "
+        "Les réponses sont générées uniquement à partir des textes, audios et vidéos du corpus : "
+        "l'assistant ne brode pas et signale explicitement lorsqu'une information ne figure pas dans les sources. "
+        "Merci de noter votre degré de satisfaction en bas de la réponse.\n"
+        "- **📜 Compagnon (Exhortations)** : parcourez des exhortations spirituelles complètes (ou tirez-en une au hasard) "
+        "pour les lire à votre rythme, les écouter en audio ou les télécharger."
     )
 with open("fond.png", "rb") as f:
     img_b64 = base64.b64encode(f.read()).decode()
