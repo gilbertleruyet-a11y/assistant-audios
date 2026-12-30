@@ -190,6 +190,8 @@ if mode_page == "📜 Compagnon (Exhortations)":
                     if choix_idx not in caches:
                         texte_lent = re.sub(r'([.!?])\s+', r'... ', texte_exh)
                         instructions_exh = (
+                            "RÈGLE STRICTE : ne prononce aucun mot d'introduction, aucun commentaire, "
+                            "aucune phrase avant ou après. Commence immédiatement par le premier mot du texte. "
                             "Lis exactement et mot pour mot ce texte spirituel en français, "
                             "comme une méditation guidée. "
                             "Parle très lentement, à voix calme, grave et posée, "
