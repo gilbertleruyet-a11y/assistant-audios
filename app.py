@@ -212,9 +212,21 @@ if not st.session_state.get("fleche_verbale"):
             chemin = os.path.join(dossier_f, nom_fichier)
             if os.path.isfile(chemin) and not nom_fichier.startswith("."):
                 with open(chemin, "r", encoding="utf-8") as f:
+                    if not st.session_state.get("fleche_verbale"):
+    dossier_f = "fleches_verbales"
+    blocs = []
+    if os.path.isdir(dossier_f):
+        for nom_fichier in sorted(os.listdir(dossier_f)):
+            chemin = os.path.join(dossier_f, nom_fichier)
+            if os.path.isfile(chemin) and not nom_fichier.startswith("."):
+                with open(chemin, "r", encoding="utf-8") as f:
                     contenu = f.read()
                 blocs.extend([b.strip() for b in re.split(r'(?m)^\s*===\s*$', contenu) if b.strip()])
     st.session_state["fleche_verbale"] = random.choice(blocs) if blocs else ""
+
+if st.session_state.get("fleche_verbale"):
+    texte_fleche = st.session_state["fleche_verbale"].replace("\n", "  \n")
+    st.info(f"🏹 {texte_fleche}")
 
 if st.session_state.get("fleche_verbale"):
     texte_fleche = st.session_state["fleche_verbale"].replace("\n", "  \n")
