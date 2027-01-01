@@ -136,13 +136,13 @@ openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 supabase = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
 mode_page = st.radio(
     "Navigation",
-    ["💬 Assistant (Questions / Réponses)", "📜 Compagnon Spirituel (Exhortations et paraoles libératrices)"],
+    ["💬 Assistant (Questions / Réponses)", "📜 Compagnon Spirituel (Exhortations et paroles libératrices)"],
     horizontal=True,
     label_visibility="collapsed"
 )
 
-if mode_page == "📜 Compagnon Spirituel (Exhortations et paraoles libératrices)":
-    st.subheader("📜 Compagnon spirituel — Exhortations et paraoles libératrices")
+if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices)":
+    st.subheader("📜 Compagnon spirituel — Exhortations et paroles libératrices")
     dossier_exh = "exhortations"
     exhortations = []
 
