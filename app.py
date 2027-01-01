@@ -100,7 +100,7 @@ with st.expander("ℹ️ Comment ça fonctionne ?"):
         "Les réponses sont générées uniquement à partir des textes, audios et vidéos du corpus : "
         "l'assistant ne brode pas et signale explicitement lorsqu'une information ne figure pas dans les sources. "
         "Merci de noter votre degré de satisfaction en bas de la réponse.\n"
-        "- **📜 Compagnon Spirituel (Exhortations)** : parcourez des exhortations spirituelles complètes (ou tirez-en une au hasard) "
+        "- **📜 Compagnon Spirituel (Exhortations et paroles libératrices)** : parcourez des exhortations spirituelles complètes (ou tirez-en une au hasard) "
         "pour les lire à votre rythme, les écouter en audio ou les télécharger."
     )
 with open("fond.png", "rb") as f:
@@ -136,13 +136,13 @@ openai_client = OpenAI(api_key=st.secrets["OPENAI_API_KEY"])
 supabase = create_client(st.secrets["SUPABASE_URL"], st.secrets["SUPABASE_KEY"])
 mode_page = st.radio(
     "Navigation",
-    ["💬 Assistant (Questions / Réponses)", "📜 Compagnon Spirituel (Exhortations)"],
+    ["💬 Assistant (Questions / Réponses)", "📜 Compagnon Spirituel (Exhortations et paraoles libératrices)"],
     horizontal=True,
     label_visibility="collapsed"
 )
 
-if mode_page == "📜 Compagnon Spirituel (Exhortations)":
-    st.subheader("📜 Compagnon spirituel — Exhortations")
+if mode_page == "📜 Compagnon Spirituel (Exhortations et paraoles libératrices)":
+    st.subheader("📜 Compagnon spirituel — Exhortations et paraoles libératrices")
     dossier_exh = "exhortations"
     exhortations = []
 
