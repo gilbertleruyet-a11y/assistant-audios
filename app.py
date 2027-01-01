@@ -204,12 +204,13 @@ if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices
             st.markdown(texte_propre.replace("\n", "  \n"))
 
     st.stop()
-if "fleche_verbale" not in st.session_state:
+
+if not st.session_state.get("fleche_verbale"):
     dossier_f = "fleches_verbales"
     lignes = []
     if os.path.isdir(dossier_f):
         for nom_fichier in sorted(os.listdir(dossier_f)):
-            if nom_fichier.endswith(".txt"):
+            if nom_fichier.lower().endswith(".txt"):
                 with open(os.path.join(dossier_f, nom_fichier), "r", encoding="utf-8") as f:
                     lignes.extend([l.strip() for l in f if l.strip()])
     st.session_state["fleche_verbale"] = random.choice(lignes) if lignes else ""
