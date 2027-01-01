@@ -210,11 +210,11 @@ if not st.session_state.get("fleche_verbale"):
     lignes = []
     if os.path.isdir(dossier_f):
         for nom_fichier in sorted(os.listdir(dossier_f)):
-            if nom_fichier.lower().endswith(".txt"):
-                with open(os.path.join(dossier_f, nom_fichier), "r", encoding="utf-8") as f:
+            chemin = os.path.join(dossier_f, nom_fichier)
+            if os.path.isfile(chemin) and not nom_fichier.startswith("."):
+                with open(chemin, "r", encoding="utf-8") as f:
                     lignes.extend([l.strip() for l in f if l.strip()])
-    st.session_state["fleche_verbale"] = random.choice(lignes) if lignes else ""
-
+    st.session_state["fleche_verbale"] = random.choice(lignes) if lignes else "
 if st.session_state.get("fleche_verbale"):
     st.info(f"🏹 *{st.session_state['fleche_verbale']}*")
 
