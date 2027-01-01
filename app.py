@@ -100,7 +100,7 @@ with st.expander("ℹ️ Comment ça fonctionne ?"):
         "Les réponses sont générées uniquement à partir des textes, audios et vidéos du corpus : "
         "l'assistant ne brode pas et signale explicitement lorsqu'une information ne figure pas dans les sources. "
         "Merci de noter votre degré de satisfaction en bas de la réponse.\n"
-        "- **📜 Compagnon (Exhortations)** : parcourez des exhortations spirituelles complètes (ou tirez-en une au hasard) "
+        "- **📜 Compagnon Spirituel (Exhortations)** : parcourez des exhortations spirituelles complètes (ou tirez-en une au hasard) "
         "pour les lire à votre rythme, les écouter en audio ou les télécharger."
     )
 with open("fond.png", "rb") as f:
