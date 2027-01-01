@@ -209,14 +209,14 @@ if st.session_state.get("fleche_verbale"):
     idx_ref = next(
         (i for i, l in enumerate(lignes_f) if i > 0 and (
             l.startswith(("-", "—"))
-            or re.search(r'\b(19|20)\d{2}\b|page\b|[EÉ]ditions|["«]', l, re.I)
+            or re.search(r'\b(19|20)\d{2}\b|page\b|[EÉ]ditions', l, re.I)
         )),
         len(lignes_f)
     )
     citation_seule = "  \n".join(lignes_f[:idx_ref])
     auteur = ""
     if idx_ref < len(lignes_f):
-        candidat = re.split(r'\s*["«(\d,]', lignes_f[idx_ref].lstrip("-— "))[0].strip()
+        candidat = re.sub(r'\s*["«(\d,].*$', '', lignes_f[idx_ref].lstrip("-— ")).strip()
         if candidat and not re.match(r'^([EÉ]ditions|page\b|\d)', candidat, re.I):
             auteur = candidat
     st.info(f"🏹 {citation_seule}" + (f"  \n*— {auteur}*" if auteur else ""))
