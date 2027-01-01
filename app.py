@@ -224,18 +224,14 @@ if st.session_state.get("fleche_verbale"):
     texte_fleche = st.session_state["fleche_verbale"].replace("\n", "  \n")
     st.info(f"🏹 {texte_fleche}")
 
-if st.session_state.get("fleche_verbale"):
-    texte_fleche = st.session_state["fleche_verbale"].replace("\n", "  \n")
-    st.info(f"🏹 {texte_fleche}")
-
 col1, col2 = st.columns(2)
 
 with col1:
     if st.session_state.get("fleche_verbale"):
         if st.button("🔍 Approfondir cette flèche", use_container_width=True):
-            texte_recherche = citation_seule.replace("  \n", " ")
+            premiere_ligne = st.session_state["fleche_verbale"].splitlines()[0].strip()
             st.session_state["question_fleche"] = (
-                f"Explique et approfondis cette citation : « {texte_recherche} »"
+                f"Explique et approfondis cette citation : « {premiere_ligne} »"
             )
 
 with col2:
