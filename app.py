@@ -208,7 +208,7 @@ if st.session_state.get("fleche_verbale"):
     lignes_f = [l.strip() for l in st.session_state["fleche_verbale"].splitlines() if l.strip()]
     if len(lignes_f) > 1 and (lignes_f[-1].startswith(("-", "—")) or re.search(r'\b\d{4}\b|page', lignes_f[-1], re.I)):
         citation_seule = "  \n".join(lignes_f[:-1])
-        auteur = re.split(r'\s*["«(\d,]', lignes_f[-1].lstrip("-— "))[0].strip()
+       auteur = re.split(r'\s*["«(\d,]', lignes_f[-1].lstrip("-— "))[0].strip()
     else:
         citation_seule = "  \n".join(lignes_f)
         auteur = ""
