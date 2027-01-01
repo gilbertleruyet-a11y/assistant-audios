@@ -189,9 +189,7 @@ if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices
                     caches = st.session_state.setdefault("audios_exh", {})
                     if choix_idx not in caches:
                         texte_lent = re.sub(r'([.!?])\s+', r'... ', texte_exh)
-                         instructions_exh = (
-                            "Lis mot pour mot le texte suivant en français, sans rien ajouter."
-                        )
+                        instructions_exh = "Lis mot pour mot le texte suivant en français, sans rien ajouter."
                         caches[choix_idx] = generer_audio_complet(
                             texte_lent,
                             openai_client,
