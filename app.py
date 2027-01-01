@@ -204,6 +204,18 @@ if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices
             st.markdown(texte_propre.replace("\n", "  \n"))
 
     st.stop()
+if not st.session_state.get("fleche_verbale"):
+    dossier_f = "fleches_verbales"
+    blocs = []
+    if os.path.isdir(dossier_f):
+        for nom_fichier in sorted(os.listdir(dossier_f)):
+            chemin = os.path.join(dossier_f, nom_fichier)
+            if os.path.isfile(chemin) and not nom_fichier.startswith("."):
+                with open(chemin, "r", encoding="utf-8") as f:
+                    contenu = f.read()
+                blocs.extend([b.strip() for b in re.split(r'(?m)^\s*===\s*$', contenu) if b.strip()])
+    st.session_state["fleche_verbale"] = random.choice(blocs) if blocs else ""
+
 if st.session_state.get("fleche_verbale"):
     lignes_f = [l.strip() for l in st.session_state["fleche_verbale"].splitlines() if l.strip()]
     idx_ref = next(
@@ -221,22 +233,6 @@ if st.session_state.get("fleche_verbale"):
             auteur = candidat
     st.info(f"🏹 {citation_seule}" + (f"  \n*— {auteur}*" if auteur else ""))
 
-if st.session_state.get("fleche_verbale"):
-    lignes_f = [l.strip() for l in st.session_state["fleche_verbale"].splitlines() if l.strip()]
-    idx_ref = next(
-        (i for i, l in enumerate(lignes_f) if i > 0 and (
-            l.startswith(("-", "—")) or re.search(r'\b(19|20)\d{2}\b|page\b|[EÉ]ditions', l, re.I)
-        )),
-        len(lignes_f)
-    )
-    citation_seule = "  \n".join(lignes_f[:idx_ref])
-    auteur = ""
-    if idx_ref < len(lignes_f):
-        candidat = re.split(r'\s*["«(\d,]', lignes_f[idx_ref].lstrip("-— "))[0].strip()
-        if not re.match(r'^([EÉ]ditions|page\b|\d)', candidat, re.I):
-            auteur = candidat
-    st.info(f"🏹 {citation_seule}" + (f"  \n*— {auteur}*" if auteur else ""))
-
 col1, col2 = st.columns(2)
 
 with col1:
@@ -246,7 +242,6 @@ with col1:
             st.session_state["question_fleche"] = (
                 f"Explique et approfondis cette citation : « {texte_recherche} »"
             )
-
 with col2:
     if st.button("🔄 Nouvelle question", use_container_width=True):
         for cle in [
