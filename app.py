@@ -212,7 +212,7 @@ if not st.session_state.get("fleche_verbale"):
             chemin = os.path.join(dossier_f, nom_fichier)
             if os.path.isfile(chemin) and not nom_fichier.startswith("."):
                 with open(chemin, "r", encoding="utf-8") as f:
-                    if not st.session_state.get("fleche_verbale"):
+if not st.session_state.get("fleche_verbale"):
     dossier_f = "fleches_verbales"
     blocs = []
     if os.path.isdir(dossier_f):
