@@ -160,25 +160,16 @@ if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices
     if not exhortations:
         st.info("Aucune exhortation trouvée. Ajoutez des fichiers .txt dans le dossier 'exhortations/' sur GitHub.")
     else:
-        indices = list(range(len(exhortations)))
-        col_sel, col_hasard = st.columns([3, 1])
-        with col_hasard:
-            if st.button("🎲 Au hasard", use_container_width=True):
-                st.session_state["exh_idx"] = random.choice(indices)
+        else:
+        if "exh_idx" not in st.session_state or st.session_state["exh_idx"] >= len(exhortations):
+            st.session_state["exh_idx"] = 0
 
-        idx_defaut = st.session_state.get("exh_idx", 0)
-        if idx_defaut not in indices:
-            idx_defaut = 0
+        if st.button("➡️ Suivante", use_container_width=True):
+            st.session_state["exh_idx"] = (st.session_state["exh_idx"] + 1) % len(exhortations)
+            st.rerun()
 
-        with col_sel:
-            choix_idx = st.selectbox(
-                "Choisissez une exhortation :",
-                indices,
-                index=idx_defaut,
-                format_func=lambda i: exhortations[i][0],
-                label_visibility="collapsed"
-            )
-            st.session_state["exh_idx"] = choix_idx
+        choix_idx = st.session_state["exh_idx"]
+        titre_exh, texte_exh = exhortations[choix_idx]
 
         titre_exh, texte_exh = exhortations[choix_idx]
 
