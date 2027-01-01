@@ -205,7 +205,7 @@ if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices
 
     st.stop()
 if "fleche_verbale" not in st.session_state:
-    dossier_f = "fleche_verbale"
+    dossier_f = "fleches_verbales"
     lignes = []
     if os.path.isdir(dossier_f):
         for nom_fichier in sorted(os.listdir(dossier_f)):
