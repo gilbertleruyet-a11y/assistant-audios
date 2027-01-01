@@ -195,7 +195,7 @@ if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices
                             openai_client,
                             instructions=instructions_exh,
                             voice="ash",
-                            vitesse=0.89
+                            vitesse=0.90
                         )
         with col_dl:
             st.download_button(
