@@ -159,7 +159,7 @@ if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices
 
     if not exhortations:
         st.info("Aucune exhortation trouvée. Ajoutez des fichiers .txt dans le dossier 'exhortations/' sur GitHub.")
-        else:
+    else:
         if "exh_idx" not in st.session_state or st.session_state["exh_idx"] >= len(exhortations):
             st.session_state["exh_idx"] = 0
 
