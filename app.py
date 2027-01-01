@@ -204,7 +204,7 @@ if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices
             st.markdown(texte_propre.replace("\n", "  \n"))
 
     st.stop()
-
+st.write("Dossiers vus :", os.listdir("."), "| Dans fleches_verbales :", os.listdir("fleches_verbales") if os.path.isdir("fleches_verbales") else "DOSSIER INTROUVABLE")
 if not st.session_state.get("fleche_verbale"):
     dossier_f = "fleches_verbales"
     lignes = []
