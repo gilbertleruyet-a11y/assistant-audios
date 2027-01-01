@@ -204,15 +204,17 @@ if mode_page == "📜 Compagnon Spirituel (Exhortations et paroles libératrices
             st.markdown(texte_propre.replace("\n", "  \n"))
 
     st.stop()
-if st.session_state.get("fleche_verbale"):
-    lignes_f = [l.strip() for l in st.session_state["fleche_verbale"].splitlines() if l.strip()]
-    if len(lignes_f) > 1 and (lignes_f[-1].startswith(("-", "—")) or re.search(r'\b\d{4}\b|page', lignes_f[-1], re.I)):
-        citation_seule = "  \n".join(lignes_f[:-1])
-        auteur = re.split(r'\s*["«(\d,]', lignes_f[-1].lstrip("-— "))[0].strip()
-    else:
-        citation_seule = "  \n".join(lignes_f)
-        auteur = ""
-    st.info(f"🏹 {citation_seule}" + (f"  \n*— {auteur}*" if auteur else ""))
+if not st.session_state.get("fleche_verbale"):
+    dossier_f = "fleches_verbales"
+    blocs = []
+    if os.path.isdir(dossier_f):
+        for nom_fichier in sorted(os.listdir(dossier_f)):
+            chemin = os.path.join(dossier_f, nom_fichier)
+            if os.path.isfile(chemin) and not nom_fichier.startswith("."):
+                with open(chemin, "r", encoding="utf-8") as f:
+                    contenu = f.read()
+                blocs.extend([b.strip() for b in re.split(r'(?m)^\s*===\s*$', contenu) if b.strip()])
+    st.session_state["fleche_verbale"] = random.choice(blocs) if blocs else ""
 
 if st.session_state.get("fleche_verbale"):
     texte_fleche = st.session_state["fleche_verbale"].replace("\n", "  \n")
