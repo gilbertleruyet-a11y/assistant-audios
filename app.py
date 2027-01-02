@@ -107,6 +107,14 @@ with open("fond.png", "rb") as f:
     img_b64 = base64.b64encode(f.read()).decode()
 
 st.markdown(f"""
+div.stButton > button,
+div.stButton > button:hover,
+div.stButton > button:focus,
+div.stButton > button:active {{
+    background-color: #ffffff !important;
+    color: #31333F !important;
+    border: 1px solid rgba(49, 51, 63, 0.2) !important;
+}}
 <style>
 #MainMenu {{visibility: hidden;}}
 header {{visibility: hidden;}}
