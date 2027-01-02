@@ -261,7 +261,7 @@ with col2:
             "audio_eclaircissement",
         ]:
             st.session_state.pop(cle, None)
-        st.session_state["reset_id"] += 1
+        st.session_state["reset_id"] = st.session_state.get("reset_id", 0) + 1
         st.rerun()
 
 
