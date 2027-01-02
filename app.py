@@ -265,7 +265,7 @@ with col2:
         st.rerun()
 
 
-rid = st.session_state.get("reset_id", 0)
+rid = st.session_state.get("reset_id", 0) + 1
 mode_oral = False
 audio_value = st.audio_input(
     "🎙️ Posez une question à voix haute",
@@ -384,7 +384,7 @@ if question and question != st.session_state.get("derniere_question"):
             else:
                 st.session_state["dernier_audio"] = None
 
-            st.session_state["reset_id"] = rid + 1
+            st.session_state.get("reset_id", 0) + 1
 
 if "derniere_reponse" in st.session_state:
     with st.chat_message("user"):
